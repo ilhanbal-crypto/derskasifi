@@ -1,0 +1,2163 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Defne Elif'in DersKaşifi — Eğlenceli Öğrenme ve Oyun Dünyası</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-display: 'Nunito', 'Inter', system-ui, sans-serif;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: linear-gradient(135deg, #fff1f5 0%, #f5f3ff 45%, #ecfdf5 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .font-display {
+      font-family: var(--font-display);
+    }
+    .sparkle-bg {
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(244, 114, 182, 0.14) 0%, transparent 28%),
+        radial-gradient(circle at 88% 12%, rgba(167, 139, 250, 0.16) 0%, transparent 26%),
+        radial-gradient(circle at 75% 85%, rgba(52, 211, 153, 0.12) 0%, transparent 24%);
+    }
+    .card-hover {
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-5px) scale(1.01);
+      box-shadow: 0 16px 32px -10px rgba(219, 39, 119, 0.16);
+    }
+    .btn-bounce:active {
+      transform: scale(0.96);
+    }
+    .piano-white {
+      position: relative;
+      background: linear-gradient(to bottom, #ffffff 0%, #fff5f8 88%, #fce7f3 100%);
+      border: 1px solid #f9a8d4;
+      border-bottom: 4px solid #ec4899;
+      border-radius: 0 0 12px 12px;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.08s ease;
+    }
+    .piano-white:hover {
+      background: linear-gradient(to bottom, #fff5f8 0%, #fae8ff 100%);
+    }
+    .piano-white.active, .piano-white:active {
+      background: linear-gradient(to bottom, #f5d0fe 0%, #d946ef 100%);
+      border-bottom-width: 1px;
+      transform: translateY(3px);
+      color: #fff;
+    }
+    .piano-white.guide {
+      background: linear-gradient(to bottom, #fef08a 0%, #facc15 100%);
+      border-color: #eab308;
+      border-bottom-color: #ca8a04;
+      animation: pulse-guide 0.85s infinite alternate;
+    }
+    .piano-white.wrong {
+      background: linear-gradient(to bottom, #fecdd3 0%, #fb7185 100%);
+    }
+    .piano-black {
+      position: absolute;
+      top: 0;
+      width: 62%;
+      height: 58%;
+      right: -31%;
+      z-index: 20;
+      background: linear-gradient(to bottom, #581c87 0%, #2e1065 100%);
+      border: 1px solid #1e1b4b;
+      border-bottom: 4px solid #0f172a;
+      border-radius: 0 0 8px 8px;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.08s ease;
+    }
+    .piano-black:hover {
+      background: linear-gradient(to bottom, #7e22ce 0%, #4c1d95 100%);
+    }
+    .piano-black.active, .piano-black:active {
+      background: linear-gradient(to bottom, #ec4899 0%, #be185d 100%);
+      border-bottom-width: 1px;
+      transform: translateY(3px);
+    }
+    .piano-black.guide {
+      background: linear-gradient(to bottom, #fde047 0%, #eab308 100%);
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.9);
+    }
+    @keyframes pulse-guide {
+      from { box-shadow: 0 0 5px rgba(250, 204, 21, 0.5); }
+      to { box-shadow: 0 0 18px rgba(234, 179, 8, 0.95); }
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(3deg); }
+    }
+    .animate-slide-in { animation: slideIn 0.25s ease-out forwards; }
+    .animate-float { animation: floatSlow 3.2s ease-in-out infinite; }
+    .timer-bar { transition: width 0.25s linear, background-color 0.3s ease; }
+
+    /* Memory Card */
+    .mem-card {
+      aspect-ratio: 4/3;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    .mem-card.flipped {
+      background: #ffffff;
+      border-color: #d946ef;
+      transform: scale(1.02);
+    }
+    .mem-card.matched {
+      background: #ecfdf5;
+      border-color: #10b981;
+      opacity: 0.85;
+      transform: scale(0.97);
+    }
+
+    /* Balloon Game */
+    .balloon {
+      position: absolute;
+      width: 72px;
+      height: 86px;
+      border-radius: 50% 50% 48% 48%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.25rem;
+      color: #fff;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: inset -8px -10px 18px rgba(0,0,0,0.16), 0 8px 16px rgba(0,0,0,0.12);
+      transition: transform 0.12s ease;
+    }
+    .balloon::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-bottom: 10px solid rgba(0,0,0,0.18);
+    }
+    .balloon:hover { transform: scale(1.08); }
+  
+    /* Touch & Responsive Polish */
+    button, .piano-white, .piano-black, .balloon, .mem-card {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #piano-keys, #balloon-arena {
+      touch-action: none;
+    }
+    @media (max-width: 640px) {
+      button { min-height: 40px; }
+      .balloon { width: 64px; height: 76px; font-size: 1.05rem; }
+    }
+
+    /* BOY THEME OVERRIDES */
+    body.theme-boy {
+      background: linear-gradient(135deg, #eff6ff 0%, #f0f9ff 45%, #ecfeff 100%) !important;
+    }
+    body.theme-boy .sparkle-bg,
+    body.theme-boy.sparkle-bg {
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.16) 0%, transparent 28%),
+        radial-gradient(circle at 88% 12%, rgba(99, 102, 241, 0.16) 0%, transparent 26%),
+        radial-gradient(circle at 75% 85%, rgba(16, 185, 129, 0.12) 0%, transparent 24%);
+    }
+    body.theme-boy header {
+      border-bottom-color: rgba(147, 197, 253, 0.85) !important;
+    }
+    body.theme-boy .brand-badge {
+      background: linear-gradient(135deg, #2563eb 0%, #0284c7 55%, #0d9488 100%) !important;
+      box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.35) !important;
+    }
+    body.theme-boy .brand-title {
+      background: linear-gradient(to right, #1d4ed8, #0284c7, #0f766e) !important;
+      -webkit-background-clip: text !important;
+      background-clip: text !important;
+      color: transparent !important;
+    }
+    body.theme-boy .hero-banner {
+      background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 50%, #0f766e 100%) !important;
+      box-shadow: 0 20px 35px -10px rgba(2, 132, 199, 0.45) !important;
+    }
+    body.theme-boy .hero-primary-btn {
+      color: #0369a1 !important;
+    }
+    body.theme-boy .grade-btn-active {
+      background: linear-gradient(to right, #2563eb, #0284c7) !important;
+      color: #fff !important;
+      box-shadow: 0 8px 18px -6px rgba(37, 99, 235, 0.5) !important;
+    }
+    body.theme-boy .piano-white {
+      background: linear-gradient(to bottom, #ffffff 0%, #f0f9ff 88%, #e0f2fe 100%);
+      border-color: #7dd3fc;
+      border-bottom-color: #0284c7;
+      color: #0c4a6e;
+    }
+    body.theme-boy .piano-white.active, body.theme-boy .piano-white:active {
+      background: linear-gradient(to bottom, #7dd3fc 0%, #0284c7 100%);
+      color: #fff;
+    }
+    body.theme-boy .piano-black {
+      background: linear-gradient(to bottom, #1e3a8a 0%, #0f172a 100%);
+      border-color: #020617;
+    }
+    body.theme-boy .piano-frame {
+      background: linear-gradient(to bottom, #0f172a, #1e293b) !important;
+    }
+    body.theme-boy .footer-card {
+      background: linear-gradient(to right, #dbeafe, #e0f2fe, #ccfbf1) !important;
+      border-color: #93c5fd !important;
+    }
+    body.theme-boy .footer-text {
+      background: linear-gradient(to right, #1d4ed8, #0284c7, #0f766e) !important;
+      -webkit-background-clip: text !important;
+      background-clip: text !important;
+      color: transparent !important;
+    }
+    body.theme-boy .mem-card-back {
+      background: linear-gradient(135deg, #dbeafe, #e0f2fe) !important;
+      border-color: #60a5fa !important;
+      color: #1d4ed8 !important;
+    }
+    body.theme-boy .card-hover:hover {
+      box-shadow: 0 16px 32px -10px rgba(2, 132, 199, 0.22) !important;
+    }
+
+  </style>
+</head>
+<body class="text-slate-800 antialiased sparkle-bg selection:bg-pink-200 selection:text-pink-900">
+
+  <!-- Theme / Gender Selection Gate (Shown before app opens) -->
+  <div id="theme-gate" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gradient-to-br from-pink-100 via-violet-100 to-sky-100">
+    <div class="bg-white/95 backdrop-blur-md rounded-[2.25rem] shadow-2xl border border-white/80 max-w-2xl w-full p-6 sm:p-10 text-center space-y-6 animate-slide-in">
+      <div class="space-y-2">
+        <div class="text-4xl sm:text-5xl animate-float">🎓✨</div>
+        <h1 class="font-display font-black text-2xl sm:text-4xl text-slate-800 tracking-tight">DersKaşifi'ne Hoş Geldin!</h1>
+        <p class="text-sm sm:text-base text-slate-600">Devam etmeden önce senin için en sevdiğin temayı seçelim:</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+        <!-- Girl Theme -->
+        <button id="pick-theme-girl" class="card-hover group rounded-3xl p-6 sm:p-7 border-2 border-pink-200 hover:border-pink-500 bg-gradient-to-br from-pink-50 via-fuchsia-50 to-violet-50 text-center space-y-3 btn-bounce shadow-sm">
+          <div class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-pink-400 via-fuchsia-500 to-violet-500 flex items-center justify-center text-4xl shadow-lg shadow-pink-200 group-hover:scale-105 transition-transform">
+            🌸
+          </div>
+          <div class="font-display font-black text-xl text-pink-700">Kız Teması</div>
+          <p class="text-xs text-pink-600 font-semibold">Pastel pembe, lavanta ve ışıltılı kelebekler</p>
+          <span class="inline-block text-xs font-extrabold bg-pink-500 text-white px-4 py-1.5 rounded-full">Seç & Başla</span>
+        </button>
+
+        <!-- Boy Theme -->
+        <button id="pick-theme-boy" class="card-hover group rounded-3xl p-6 sm:p-7 border-2 border-sky-200 hover:border-blue-500 bg-gradient-to-br from-sky-50 via-blue-50 to-teal-50 text-center space-y-3 btn-bounce shadow-sm">
+          <div class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-blue-500 via-sky-500 to-teal-500 flex items-center justify-center text-4xl shadow-lg shadow-sky-200 group-hover:scale-105 transition-transform">
+            🚀
+          </div>
+          <div class="font-display font-black text-xl text-blue-700">Erkek Teması</div>
+          <p class="text-xs text-sky-700 font-semibold">Mavi, turkuaz ve uzay macera dünyası</p>
+          <span class="inline-block text-xs font-extrabold bg-blue-600 text-white px-4 py-1.5 rounded-full">Seç & Başla</span>
+        </button>
+      </div>
+
+      <p class="text-[11px] font-bold text-slate-500">
+        İçerik, 2.000+ soru, piyano stüdyosu ve tüm oyunlar her iki temada da tamamen aynıdır. İstediğin zaman üst menüden değiştirebilirsin.
+      </p>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-pink-200/80 shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Logo -->
+      <button id="btn-home" class="flex items-center gap-2 text-left group btn-bounce shrink-0">
+        <div class="brand-badge w-10 h-10 rounded-2xl bg-gradient-to-br from-pink-500 via-fuchsia-500 to-violet-500 flex items-center justify-center text-white shadow-md shadow-pink-200 group-hover:rotate-6 transition-transform text-xl">
+          ✨
+        </div>
+        <div>
+          <span class="brand-title font-display font-black text-base sm:text-xl tracking-tight bg-gradient-to-r from-pink-600 via-fuchsia-600 to-violet-600 bg-clip-text text-transparent block leading-none">DersKaşifi</span>
+          <span class="text-[10px] sm:text-[11px] font-bold text-pink-500 hidden sm:block mt-0.5"><span id="brand-subtitle">Defne Elif'in Öğrenme Dünyası</span></span>
+        </div>
+      </button>
+
+      <!-- Stats & Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 flex-wrap justify-end">
+        <!-- Voice Guidance Toggle -->
+        <button id="btn-voice" aria-pressed="false" class="inline-flex items-center gap-1.5 bg-violet-50 hover:bg-violet-100 border border-violet-200 text-violet-700 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-extrabold transition-all btn-bounce" title="Soruları ve açıklamaları sesli oku">
+          <i data-lucide="mic" class="w-3.5 h-3.5" id="voice-icon"></i>
+          <span class="hidden md:inline" id="voice-label">Sesli Rehber: Kapalı</span>
+          <span class="md:hidden" id="voice-label-sm">Sesli</span>
+        </button>
+
+        <div class="flex items-center gap-1 bg-amber-50 border border-amber-200 text-amber-700 px-2.5 py-1 rounded-full text-xs sm:text-sm font-extrabold" title="Günlük Seri">
+          <span>🔥</span><span id="stat-streak">0</span>
+        </div>
+        <div class="flex items-center gap-1 bg-pink-50 border border-pink-200 text-pink-700 px-2.5 py-1 rounded-full text-xs sm:text-sm font-extrabold" title="Toplam Yıldız XP">
+          <span>⭐</span><span id="stat-xp">0</span>
+        </div>
+        <button id="btn-badges" class="flex items-center gap-1 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 px-2.5 py-1 rounded-full text-xs sm:text-sm font-extrabold transition-colors btn-bounce" title="Rozetlerim">
+          <span>🎀</span><span id="stat-badges">0/7</span>
+        </button>
+        <button id="btn-switch-theme" class="p-2 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 transition-colors btn-bounce text-sm leading-none" title="Tema Değiştir (Kız / Erkek)"><span id="theme-switch-emoji">🚀</span></button>
+        <button id="btn-sound" class="p-2 rounded-full bg-pink-50 hover:bg-pink-100 border border-pink-200 text-pink-600 transition-colors btn-bounce" title="Efekt Seslerini Aç/Kapat">
+          <i data-lucide="volume-2" class="w-4 h-4" id="sound-icon"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+    <!-- HOME VIEW -->
+    <section id="view-home" class="animate-slide-in space-y-6">
+      <!-- Hero Banner -->
+      <div class="hero-banner rounded-[2rem] bg-gradient-to-br from-pink-500 via-fuchsia-500 to-violet-600 p-6 sm:p-8 text-white shadow-xl shadow-pink-200/70 relative overflow-hidden">
+        <div class="absolute -right-8 -top-8 w-56 h-56 rounded-full bg-white/15 blur-2xl pointer-events-none"></div>
+        <div class="absolute -left-8 -bottom-10 w-48 h-48 rounded-full bg-amber-300/20 blur-2xl pointer-events-none"></div>
+        <div id="hero-float-emoji" class="absolute right-6 bottom-3 text-5xl opacity-25 animate-float pointer-events-none hidden sm:block">🦋</div>
+        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="max-w-xl space-y-3">
+            <div class="inline-flex items-center gap-2 bg-white/25 backdrop-blur-sm px-3.5 py-1 rounded-full text-xs font-extrabold">
+              <span id="curriculum-badge">5. Sınıf • Türkiye Yüzyılı Maarif Modeli</span>
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
+              Hoş geldin <span class="text-amber-200" id="hero-name-span">Defne Elif!</span> <span id="hero-title-emoji">🌸</span>
+            </h1>
+            <p class="text-pink-50 text-sm sm:text-base leading-relaxed">
+              <strong>2.000+ soruluk</strong> dev havuz, isteğe bağlı <strong>sesli rehber</strong>, eğlenceli <strong>mini oyunlar</strong> ve gerçek sesli <strong>piyano stüdyosu</strong> seni bekliyor!
+            </p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button id="btn-hero-games" class="hero-primary-btn inline-flex items-center gap-1.5 bg-white text-pink-600 hover:bg-slate-50 font-black px-4 py-2 rounded-2xl text-sm shadow-md transition-all btn-bounce">
+                🎮 Oyun Alanına Git
+              </button>
+              <button id="btn-hero-piano" class="inline-flex items-center gap-1.5 bg-amber-300 text-amber-950 hover:bg-amber-200 font-black px-4 py-2 rounded-2xl text-sm shadow-md transition-all btn-bounce">
+                🎹 Piyano Çal
+              </button>
+            </div>
+          </div>
+
+          <!-- Level Progress Card -->
+          <div class="bg-white/20 backdrop-blur-md border border-white/30 rounded-3xl p-4 sm:p-5 min-w-[235px] space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs uppercase tracking-wider font-extrabold text-pink-50">Seviye <span id="level-num">1</span></span>
+              <span class="text-xs font-black bg-amber-300 text-amber-950 px-2.5 py-0.5 rounded-full" id="level-title">Papatya</span>
+            </div>
+            <div class="w-full h-3 bg-black/20 rounded-full overflow-hidden">
+              <div id="level-bar" class="h-full bg-gradient-to-r from-amber-300 via-yellow-200 to-pink-200 rounded-full transition-all duration-500" style="width: 10%"></div>
+            </div>
+            <div class="flex justify-between text-xs text-pink-50 font-bold">
+              <span id="level-xp-text">0 / 100 XP</span>
+              <span id="total-solved-text">0 soru</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grade Selector -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white/90 rounded-3xl p-4 border border-pink-200/80 shadow-sm">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">🎒</span>
+          <span class="font-extrabold text-slate-800 text-sm sm:text-base">Sınıfını Seç:</span>
+        </div>
+        <div class="flex flex-wrap gap-2" id="grade-selector">
+          <button data-grade="5" class="grade-btn grade-btn-active px-4 py-2 rounded-2xl text-sm font-extrabold transition-all btn-bounce bg-gradient-to-r from-pink-500 to-fuchsia-500 text-white shadow-md shadow-pink-200">5. Sınıf (10-11 yaş)</button>
+          <button data-grade="6" class="grade-btn px-4 py-2 rounded-2xl text-sm font-extrabold transition-all btn-bounce bg-pink-50 text-pink-700 hover:bg-pink-100">6. Sınıf</button>
+          <button data-grade="7" class="grade-btn px-4 py-2 rounded-2xl text-sm font-extrabold transition-all btn-bounce bg-pink-50 text-pink-700 hover:bg-pink-100">7. Sınıf</button>
+          <button data-grade="8" class="grade-btn px-4 py-2 rounded-2xl text-sm font-extrabold transition-all btn-bounce bg-pink-50 text-pink-700 hover:bg-pink-100">8. Sınıf (LGS)</button>
+        </div>
+      </div>
+
+      <!-- Subjects Grid -->
+      <div>
+        <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+          <h2 class="text-xl font-black text-slate-800 flex items-center gap-2">
+            <span>📚 Derslerim</span>
+            <span class="text-xs font-extrabold bg-pink-100 text-pink-700 px-3 py-0.5 rounded-full" id="total-bank-badge">2.000+ Soru Hazır</span>
+          </h2>
+          <button id="btn-curriculum-info" class="text-xs sm:text-sm font-extrabold text-fuchsia-600 hover:text-fuchsia-700 flex items-center gap-1">
+            <i data-lucide="info" class="w-4 h-4"></i> MEB Ders Planı
+          </button>
+        </div>
+        <div id="subjects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Mini Games Banner -->
+      <div class="pt-2">
+        <h2 class="text-xl font-black text-slate-800 mb-4 flex items-center gap-2">
+          <span>🎮 Eğlence & Oyun Alanı</span>
+          <span class="text-xs font-extrabold bg-violet-100 text-violet-700 px-3 py-0.5 rounded-full">Oynayarak XP Kazan!</span>
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <button id="btn-open-memory" class="card-hover bg-gradient-to-br from-fuchsia-50 via-white to-pink-50 rounded-3xl p-6 border-2 border-pink-200/80 text-left flex items-center gap-5 shadow-sm">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-pink-400 to-fuchsia-500 flex items-center justify-center text-3xl shadow-md shrink-0">🃏</div>
+            <div>
+              <div class="text-xs font-extrabold text-pink-600 uppercase tracking-wide">Hafıza & Kelime Oyunu</div>
+              <h3 class="text-lg font-black text-slate-800 mt-0.5">Eşleştirme Kartları</h3>
+              <p class="text-xs text-slate-600 mt-1">İngilizce kelimeler, müzik notaları veya Fen kavramlarını eşleştir!</p>
+            </div>
+          </button>
+
+          <button id="btn-open-balloon" class="card-hover bg-gradient-to-br from-sky-50 via-white to-violet-50 rounded-3xl p-6 border-2 border-violet-200/80 text-left flex items-center gap-5 shadow-sm">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-violet-400 to-indigo-500 flex items-center justify-center text-3xl shadow-md shrink-0">🎈</div>
+            <div>
+              <div class="text-xs font-extrabold text-violet-600 uppercase tracking-wide">Hızlı Matematik Oyunu</div>
+              <h3 class="text-lg font-black text-slate-800 mt-0.5">Balon Patlatma</h3>
+              <p class="text-xs text-slate-600 mt-1">Uçuşan balonlardan doğru sonucu bulup patlat, rekor kır!</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBJECT DETAIL VIEW -->
+    <section id="view-subject" class="hidden animate-slide-in space-y-6">
+      <div class="flex items-center justify-between flex-wrap gap-3">
+        <button id="btn-back-home" class="inline-flex items-center gap-2 text-sm font-extrabold text-pink-700 hover:text-pink-800 bg-white px-4 py-2 rounded-2xl border border-pink-200 shadow-sm transition-colors btn-bounce">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i> Derslere Dön
+        </button>
+        <div id="subject-grade-pill" class="text-xs font-extrabold bg-pink-50 text-pink-700 px-3.5 py-1.5 rounded-full border border-pink-200">
+          5. Sınıf
+        </div>
+      </div>
+
+      <!-- Subject Hero -->
+      <div id="subject-banner" class="rounded-[2rem] p-6 sm:p-8 text-white shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-2">
+          <div class="flex items-center gap-3">
+            <span id="subject-emoji" class="text-4xl">🧮</span>
+            <h2 id="subject-title" class="text-2xl sm:text-3xl font-black tracking-tight">Matematik</h2>
+          </div>
+          <p id="subject-desc" class="text-white/95 text-sm sm:text-base max-w-xl"></p>
+        </div>
+        <div id="subject-mode-tabs" class="bg-black/15 p-1.5 rounded-2xl flex gap-1.5 self-start md:self-center">
+          <button data-tab="lesson" class="subject-tab px-4 py-2 rounded-xl text-sm font-extrabold bg-white text-slate-900 shadow-sm transition-all">📚 Konu Anlatımı</button>
+          <button data-tab="quiz" class="subject-tab px-4 py-2 rounded-xl text-sm font-extrabold text-white hover:bg-white/15 transition-all">🎯 Quiz / Egzersiz</button>
+        </div>
+      </div>
+
+      <!-- Tab: Lesson Cards -->
+      <div id="tab-lesson" class="space-y-4">
+        <div id="lessons-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        <div class="flex justify-center pt-2">
+          <button id="btn-go-quiz-from-lesson" class="inline-flex items-center gap-2 bg-gradient-to-r from-pink-500 to-fuchsia-600 hover:from-pink-600 hover:to-fuchsia-700 text-white font-black px-7 py-3.5 rounded-2xl shadow-lg shadow-pink-200 transition-all btn-bounce">
+            <i data-lucide="sparkles" class="w-5 h-5"></i> Bu Dersi Quiz ile Pekiştir!
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab: Quiz Setup -->
+      <div id="tab-quiz-setup" class="hidden">
+        <div class="bg-white rounded-[2rem] p-6 sm:p-8 border border-pink-200/80 shadow-sm max-w-2xl mx-auto space-y-6">
+          <div class="text-center space-y-1.5">
+            <h3 class="text-xl sm:text-2xl font-black text-slate-800">Egzersiz Ayarları 🌸</h3>
+            <p class="text-sm text-slate-500">Bu derste <strong id="setup-pool-count" class="text-pink-600">60+</strong> farklı soru seni bekliyor!</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <button data-mode="untimed" class="mode-option text-left p-5 rounded-2xl border-2 border-pink-500 bg-pink-50/70 transition-all btn-bounce">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-2xl">🧘‍♀️</span>
+                <span class="text-xs font-extrabold bg-pink-500 text-white px-2.5 py-0.5 rounded-full">Önerilen</span>
+              </div>
+              <div class="font-black text-slate-800 text-lg">Süresiz Mod</div>
+              <p class="text-xs text-slate-600 mt-1">Stres yok! İstediğin kadar düşün, sesli dinle, öğren.</p>
+            </button>
+
+            <button data-mode="timed" class="mode-option text-left p-5 rounded-2xl border-2 border-slate-200 hover:border-amber-400 bg-white transition-all btn-bounce">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-2xl">⏱️</span>
+                <span class="text-xs font-extrabold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">+%50 XP</span>
+              </div>
+              <div class="font-black text-slate-800 text-lg">Süreli Yarışma</div>
+              <p class="text-xs text-slate-600 mt-1">Geri sayımla hızlı düşün, ekstra yıldız XP kazan!</p>
+            </button>
+          </div>
+
+          <!-- Question Count Picker -->
+          <div class="bg-violet-50 border border-violet-200 rounded-2xl p-4 space-y-2.5">
+            <div class="text-xs font-extrabold text-violet-900 uppercase tracking-wide">Kaç Soru Çözmek İstersin?</div>
+            <div class="flex gap-2">
+              <button data-qcount="5" class="qcount-btn flex-1 py-2 rounded-xl text-sm font-extrabold bg-white border border-violet-300 text-violet-700 hover:bg-violet-100">5</button>
+              <button data-qcount="10" class="qcount-btn flex-1 py-2 rounded-xl text-sm font-extrabold bg-violet-600 text-white shadow-sm">10</button>
+              <button data-qcount="15" class="qcount-btn flex-1 py-2 rounded-xl text-sm font-extrabold bg-white border border-violet-300 text-violet-700 hover:bg-violet-100">15</button>
+              <button data-qcount="20" class="qcount-btn flex-1 py-2 rounded-xl text-sm font-extrabold bg-white border border-violet-300 text-violet-700 hover:bg-violet-100">20</button>
+            </div>
+          </div>
+
+          <!-- Timer duration picker -->
+          <div id="timer-duration-box" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-4 space-y-2.5">
+            <div class="text-xs font-extrabold text-amber-900 uppercase tracking-wide">Soru Başına Süre:</div>
+            <div class="flex gap-2">
+              <button data-sec="15" class="sec-btn flex-1 py-2 rounded-xl text-sm font-extrabold bg-white border border-amber-300 text-amber-800 hover:bg-amber-100">15 sn</button>
+              <button data-sec="30" class="sec-btn flex-1 py-2 rounded-xl text-sm font-extrabold bg-amber-500 text-white shadow-sm">30 sn</button>
+              <button data-sec="60" class="sec-btn flex-1 py-2 rounded-xl text-sm font-extrabold bg-white border border-amber-300 text-amber-800 hover:bg-amber-100">60 sn</button>
+            </div>
+          </div>
+
+          <button id="btn-start-quiz" class="w-full py-4 rounded-2xl bg-gradient-to-r from-pink-500 via-fuchsia-500 to-violet-600 hover:from-pink-600 hover:to-violet-700 text-white font-black text-lg shadow-lg shadow-pink-200 transition-all btn-bounce flex items-center justify-center gap-2">
+            🚀 Quiz'e Başla!
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab: Active Quiz -->
+      <div id="tab-quiz-play" class="hidden">
+        <div class="bg-white rounded-[2rem] p-5 sm:p-8 border border-pink-200/80 shadow-md max-w-2xl mx-auto space-y-5">
+          <div class="flex items-center justify-between gap-3 flex-wrap">
+            <span class="text-xs sm:text-sm font-extrabold text-slate-500" id="quiz-progress-text">Soru 1 / 10</span>
+            <div class="flex items-center gap-2">
+              <button id="btn-speak-question" class="inline-flex items-center gap-1 text-xs font-extrabold bg-violet-50 hover:bg-violet-100 border border-violet-200 text-violet-700 px-2.5 py-1 rounded-full btn-bounce" title="Soruyu sesli oku">
+                🔊 Dinle
+              </button>
+              <span id="quiz-combo" class="hidden text-xs font-extrabold bg-amber-100 text-amber-700 px-2.5 py-1 rounded-full">🔥 2x</span>
+              <span id="quiz-timer-badge" class="hidden text-xs sm:text-sm font-extrabold bg-rose-50 text-rose-600 border border-rose-200 px-3 py-1 rounded-full flex items-center gap-1">
+                ⏱️ <span id="quiz-timer-sec">30</span>s
+              </span>
+              <span id="quiz-untimed-badge" class="text-xs font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full">∞ Süresiz</span>
+            </div>
+          </div>
+          <div class="w-full h-2.5 bg-pink-100 rounded-full overflow-hidden">
+            <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-pink-500 to-violet-500 rounded-full transition-all duration-300" style="width: 10%"></div>
+          </div>
+          <div id="quiz-timer-bar-wrap" class="hidden w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+            <div id="quiz-timer-bar" class="timer-bar h-full bg-emerald-500 rounded-full" style="width: 100%"></div>
+          </div>
+
+          <div class="py-1">
+            <h3 id="quiz-question" class="text-lg sm:text-xl font-black text-slate-800 leading-snug"></h3>
+          </div>
+
+          <div id="quiz-options" class="grid grid-cols-1 gap-3"></div>
+          <div id="quiz-feedback" class="hidden rounded-2xl p-4 text-sm leading-relaxed border"></div>
+
+          <div class="flex justify-between items-center pt-1">
+            <button id="btn-quit-quiz" class="text-xs font-extrabold text-slate-400 hover:text-slate-600">← Vazgeç</button>
+            <button id="btn-next-question" class="hidden inline-flex items-center gap-2 bg-gradient-to-r from-pink-500 to-fuchsia-600 hover:from-pink-600 hover:to-fuchsia-700 text-white font-extrabold px-6 py-2.5 rounded-xl shadow-md transition-all btn-bounce">
+              Sonraki Soru <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Quiz Result -->
+      <div id="tab-quiz-result" class="hidden">
+        <div class="bg-white rounded-[2rem] p-6 sm:p-10 border border-pink-200/80 shadow-md max-w-xl mx-auto text-center space-y-5">
+          <div id="result-emoji" class="text-6xl animate-float">🎉</div>
+          <div>
+            <h3 id="result-title" class="text-2xl sm:text-3xl font-black text-slate-800">Harika İş Defne Elif!</h3>
+            <p id="result-subtitle" class="text-slate-500 text-sm mt-1"></p>
+          </div>
+          <div class="grid grid-cols-3 gap-3 py-2">
+            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3">
+              <div class="text-2xl font-black text-emerald-600" id="res-correct">0</div>
+              <div class="text-xs font-bold text-emerald-700">Doğru</div>
+            </div>
+            <div class="bg-pink-50 border border-pink-200 rounded-2xl p-3">
+              <div class="text-2xl font-black text-pink-600" id="res-xp">+0</div>
+              <div class="text-xs font-bold text-pink-700">Yıldız XP</div>
+            </div>
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3">
+              <div class="text-2xl font-black text-amber-600" id="res-acc">%0</div>
+              <div class="text-xs font-bold text-amber-700">Başarı</div>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+            <button id="btn-retry-quiz" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-pink-500 to-fuchsia-600 text-white font-extrabold shadow-md btn-bounce">Yeni Sorularla Çöz</button>
+            <button id="btn-result-home" class="px-6 py-3 rounded-2xl bg-pink-50 hover:bg-pink-100 text-pink-700 font-extrabold btn-bounce">Derslere Dön</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE PIANO STUDIO -->
+      <div id="piano-studio" class="hidden space-y-5">
+        <div class="bg-white rounded-[2rem] p-5 sm:p-6 border border-pink-200/80 shadow-md space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-2">
+              <button data-pmode="free" class="piano-mode-btn px-4 py-2 rounded-xl text-sm font-extrabold bg-gradient-to-r from-pink-500 to-fuchsia-500 text-white shadow-sm btn-bounce">🎵 Serbest Çal</button>
+              <button data-pmode="song" class="piano-mode-btn px-4 py-2 rounded-xl text-sm font-extrabold bg-pink-50 text-pink-700 hover:bg-pink-100 btn-bounce">✨ Şarkı Öğren</button>
+              <button data-pmode="ear" class="piano-mode-btn px-4 py-2 rounded-xl text-sm font-extrabold bg-pink-50 text-pink-700 hover:bg-pink-100 btn-bounce">👂 Nota Quiz'i</button>
+            </div>
+            <label class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-600 cursor-pointer">
+              <input type="checkbox" id="toggle-note-labels" checked class="w-4 h-4 rounded accent-pink-500" />
+              Nota İsimlerini Göster
+            </label>
+          </div>
+
+          <div id="piano-song-panel" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-extrabold uppercase text-amber-700 tracking-wide">Şarkı Seç & Parlayan Sarı Tuşları Takip Et</div>
+              <div class="flex flex-wrap gap-2 mt-2">
+                <button data-song="twinkle" class="song-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-500 text-white">Küçük Yıldız</button>
+                <button data-song="ode" class="song-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white border border-amber-300 text-amber-800 hover:bg-amber-100">Neşeye Övgü</button>
+                <button data-song="mary" class="song-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white border border-amber-300 text-amber-800 hover:bg-amber-100">Küçük Kuzu</button>
+              </div>
+            </div>
+            <div class="text-right">
+              <div class="text-xs text-amber-700 font-bold">Sıradaki Nota</div>
+              <div id="song-next-note" class="text-2xl font-black text-amber-900">Do (C4)</div>
+              <div id="song-progress" class="text-xs font-bold text-amber-700">1 / 14</div>
+            </div>
+          </div>
+
+          <div id="piano-ear-panel" class="hidden bg-violet-50 border border-violet-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-extrabold uppercase text-violet-700 tracking-wide">Kulak Eğitimi & Nota Quiz'i</div>
+              <p class="text-sm text-violet-900 font-semibold mt-0.5" id="ear-prompt">Butona bas, çalınan notayı piyanoda bul!</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="btn-play-ear-note" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-sm font-extrabold shadow-sm btn-bounce flex items-center gap-1.5">
+                ▶️ Notayı Çal
+              </button>
+              <span class="text-xs font-extrabold bg-white border border-violet-200 text-violet-700 px-3 py-2 rounded-xl" id="ear-score">Skor: 0</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs text-slate-500 px-1">
+            <span>Çalınan Nota: <strong id="last-played-note" class="text-pink-600 text-sm">—</strong></span>
+            <span class="hidden sm:inline">Klavye: <kbd class="px-1.5 py-0.5 bg-pink-50 rounded border border-pink-200 font-mono">A S D F G H J K</kbd></span>
+          </div>
+
+          <div class="overflow-x-auto pb-2">
+            <div id="piano-keys" class="piano-frame relative flex h-44 sm:h-52 min-w-[540px] select-none bg-gradient-to-b from-purple-950 to-fuchsia-950 p-2 rounded-2xl shadow-inner"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MINI GAME: MEMORY MATCH -->
+    <section id="view-memory" class="hidden animate-slide-in space-y-5">
+      <div class="flex items-center justify-between flex-wrap gap-3">
+        <button id="btn-mem-back" class="inline-flex items-center gap-2 text-sm font-extrabold text-pink-700 bg-white px-4 py-2 rounded-2xl border border-pink-200 shadow-sm btn-bounce">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i> Ana Sayfa
+        </button>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-extrabold bg-pink-100 text-pink-700 px-3 py-1.5 rounded-full" id="mem-moves">Hamle: 0</span>
+          <span class="text-xs font-extrabold bg-emerald-100 text-emerald-700 px-3 py-1.5 rounded-full" id="mem-matches">Eşleşme: 0/6</span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-[2rem] p-6 border border-pink-200 shadow-md max-w-3xl mx-auto space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-2xl font-black text-slate-800">🃏 Eşleştirme Kartları</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Aynı anlama gelen kart ikililerini bul, 30 XP kazan!</p>
+          </div>
+          <div class="flex gap-2">
+            <button data-mdeck="eng" class="mdeck-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-pink-500 text-white">İngilizce</button>
+            <button data-mdeck="music" class="mdeck-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-pink-50 text-pink-700">Notalar</button>
+            <button data-mdeck="sci" class="mdeck-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-pink-50 text-pink-700">Fen</button>
+          </div>
+        </div>
+        <div id="memory-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-3"></div>
+        <div class="text-center">
+          <button id="btn-mem-restart" class="px-5 py-2.5 rounded-2xl bg-violet-100 hover:bg-violet-200 text-violet-800 font-extrabold text-sm btn-bounce">🔄 Yeniden Karıştır</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MINI GAME: BALLOON POP MATH -->
+    <section id="view-balloon" class="hidden animate-slide-in space-y-5">
+      <div class="flex items-center justify-between flex-wrap gap-3">
+        <button id="btn-bal-back" class="inline-flex items-center gap-2 text-sm font-extrabold text-pink-700 bg-white px-4 py-2 rounded-2xl border border-pink-200 shadow-sm btn-bounce">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i> Ana Sayfa
+        </button>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-extrabold bg-violet-100 text-violet-700 px-3 py-1.5 rounded-full" id="bal-score">Skor: 0</span>
+          <span class="text-xs font-extrabold bg-rose-100 text-rose-700 px-3 py-1.5 rounded-full" id="bal-lives">❤️❤️❤️</span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-[2rem] p-5 sm:p-6 border border-violet-200 shadow-md max-w-3xl mx-auto space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <h2 class="text-2xl font-black text-slate-800">🎈 Balon Patlatma Matematik</h2>
+            <p class="text-xs sm:text-sm text-slate-500">İşlemin doğru cevabını taşıyan balona tıkla!</p>
+          </div>
+          <div class="bg-gradient-to-r from-pink-500 to-violet-600 text-white px-5 py-2 rounded-2xl font-black text-xl sm:text-2xl shadow-md" id="bal-question">
+            Başlamaya Hazır!
+          </div>
+        </div>
+
+        <div id="balloon-arena" class="relative w-full h-80 sm:h-96 rounded-3xl bg-gradient-to-b from-sky-100 via-pink-50 to-violet-100 border-2 border-violet-200 overflow-hidden flex items-center justify-center">
+          <button id="btn-bal-start" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-pink-500 to-violet-600 text-white font-black text-lg shadow-xl btn-bounce">
+            🎮 Oyunu Başlat!
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CUTE PERSONALIZED FOOTER -->
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 pb-8 pt-2">
+    <div class="footer-card rounded-3xl bg-gradient-to-r from-pink-100 via-fuchsia-100 to-violet-100 border-2 border-pink-200/80 px-6 py-4 text-center shadow-sm">
+      <p class="footer-text font-display font-black text-sm sm:text-base bg-gradient-to-r from-pink-600 via-fuchsia-600 to-violet-600 bg-clip-text text-transparent">
+        💖 Defne Elif BAL için sevgiyle hazırlanmıştır ✨
+      </p>
+      <p class="text-[11px] font-semibold text-pink-500 mt-0.5">
+        Her gün biraz eğlence, bolca keşif ve kocaman başarılar! 🦋🌸
+      </p>
+    </div>
+  </footer>
+
+  <!-- Badges Modal -->
+  <div id="modal-badges" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4 animate-slide-in border border-pink-200">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xl font-black text-slate-800">🎀 Defne Elif'in Rozetleri</h3>
+        <button id="btn-close-badges" class="p-1.5 rounded-full hover:bg-pink-50 text-pink-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="badges-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+    </div>
+  </div>
+
+  <!-- Curriculum Modal -->
+  <div id="modal-curriculum" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl space-y-4 animate-slide-in max-h-[85vh] overflow-y-auto border border-pink-200">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xl font-black text-slate-800">MEB Ortaokul Ders Planı (2026-2027)</h3>
+        <button id="btn-close-curriculum" class="p-1.5 rounded-full hover:bg-pink-50 text-pink-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p class="text-sm text-slate-600">
+        2026-2027 öğretim yılında <strong>5, 6 ve 7. sınıflarda Türkiye Yüzyılı Maarif Modeli</strong> uygulanırken, <strong>8. sınıflar</strong> mevcut programla LGS'ye hazırlanır.
+      </p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left border-collapse">
+          <thead>
+            <tr class="bg-pink-50 text-pink-900">
+              <th class="p-2.5 rounded-tl-xl font-bold">Ders</th>
+              <th class="p-2.5 text-center font-bold">5</th>
+              <th class="p-2.5 text-center font-bold">6</th>
+              <th class="p-2.5 text-center font-bold">7</th>
+              <th class="p-2.5 rounded-tr-xl text-center font-bold">8</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-pink-100 text-slate-700">
+            <tr><td class="p-2.5 font-semibold">Türkçe</td><td class="p-2.5 text-center">6</td><td class="p-2.5 text-center">6</td><td class="p-2.5 text-center">5</td><td class="p-2.5 text-center">5</td></tr>
+            <tr><td class="p-2.5 font-semibold">Matematik</td><td class="p-2.5 text-center">5</td><td class="p-2.5 text-center">5</td><td class="p-2.5 text-center">5</td><td class="p-2.5 text-center">5</td></tr>
+            <tr><td class="p-2.5 font-semibold">Fen Bilimleri</td><td class="p-2.5 text-center">4</td><td class="p-2.5 text-center">4</td><td class="p-2.5 text-center">4</td><td class="p-2.5 text-center">4</td></tr>
+            <tr><td class="p-2.5 font-semibold">Sosyal Bilgiler</td><td class="p-2.5 text-center">3</td><td class="p-2.5 text-center">3</td><td class="p-2.5 text-center">3</td><td class="p-2.5 text-center">—</td></tr>
+            <tr><td class="p-2.5 font-semibold">T.C. İnkılap Tarihi</td><td class="p-2.5 text-center">—</td><td class="p-2.5 text-center">—</td><td class="p-2.5 text-center">—</td><td class="p-2.5 text-center">2</td></tr>
+            <tr><td class="p-2.5 font-semibold">İngilizce</td><td class="p-2.5 text-center">3</td><td class="p-2.5 text-center">3</td><td class="p-2.5 text-center">4</td><td class="p-2.5 text-center">4</td></tr>
+            <tr><td class="p-2.5 font-semibold">Din Kültürü ve Ahlak Bilgisi</td><td class="p-2.5 text-center">2</td><td class="p-2.5 text-center">2</td><td class="p-2.5 text-center">2</td><td class="p-2.5 text-center">2</td></tr>
+            <tr><td class="p-2.5 font-semibold">Bilişim Tek. / Tek. Tasarım</td><td class="p-2.5 text-center">2</td><td class="p-2.5 text-center">2</td><td class="p-2.5 text-center">2</td><td class="p-2.5 text-center">2</td></tr>
+            <tr><td class="p-2.5 font-semibold">Müzik (Piyano Modülü)</td><td class="p-2.5 text-center">1</td><td class="p-2.5 text-center">1</td><td class="p-2.5 text-center">1</td><td class="p-2.5 text-center">1</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==============================
+    // STATE & PERSISTENCE
+    // ==============================
+    const DEFAULT_STATE = {
+      grade: 5,
+      xp: 0,
+      streak: 0,
+      totalSolved: 0,
+      totalCorrect: 0,
+      maxCombo: 0,
+      soundOn: true,
+      voiceOn: false,
+      theme: 'girl',
+      badges: [],
+      subjectId: null,
+      quizMode: 'untimed',
+      quizSec: 30,
+      quizCount: 10,
+      pianoSongsCompleted: 0,
+      earCorrect: 0,
+      gamesWon: 0
+    };
+
+    let state = { ...DEFAULT_STATE };
+    try {
+      const saved = localStorage.getItem('defne_derskasifi_v2');
+      if (saved) state = { ...DEFAULT_STATE, ...JSON.parse(saved) };
+    } catch (e) {}
+
+    function saveState() {
+      try { localStorage.setItem('defne_derskasifi_v2', JSON.stringify(state)); } catch (e) {}
+    }
+
+    // ==============================
+    // AUDIO & VOICE GUIDANCE (TTS)
+    // ==============================
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playTone(freq, duration = 0.45, type = 'triangle', volume = 0.22) {
+      if (!state.soundOn) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, ctx.currentTime);
+      gain.gain.setValueAtTime(0.001, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(volume, ctx.currentTime + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + duration + 0.02);
+    }
+
+    function playSfx(kind) {
+      if (!state.soundOn) return;
+      if (kind === 'correct') {
+        playTone(523.25, 0.14, 'sine', 0.2);
+        setTimeout(() => playTone(659.25, 0.2, 'sine', 0.22), 85);
+      } else if (kind === 'wrong') {
+        playTone(220, 0.18, 'sawtooth', 0.09);
+        setTimeout(() => playTone(185, 0.22, 'sawtooth', 0.09), 110);
+      } else if (kind === 'win') {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          setTimeout(() => playTone(f, 0.24, 'triangle', 0.2), i * 95);
+        });
+      }
+    }
+
+    function speakText(text, force = false) {
+      if (!force && !state.voiceOn) return;
+      if (!('speechSynthesis' in window)) {
+        if (force) showToast('Tarayıcın sesli okumayı desteklemiyor.', 'amber');
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const clean = String(text).replace(/<[^>]*>/g, '').replace(/[✨🌸💖🎉🏆🚀🎹🔥⭐💡🎯📚🎮🃏🎈]/g, '');
+        const u = new SpeechSynthesisUtterance(clean);
+        u.lang = 'tr-TR';
+        u.rate = 0.98;
+        u.pitch = 1.08;
+        const voices = window.speechSynthesis.getVoices();
+        const trVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('tr'));
+        if (trVoice) u.voice = trVoice;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function stopSpeech() {
+      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+    }
+
+    // ==============================
+    // BADGES
+    // ==============================
+    const BADGES = [
+      { id: 'first', icon: '🌟', name: 'İlk Parıltı', desc: 'İlk doğru cevabını ver!' },
+      { id: 'combo3', icon: '🔥', name: 'Süper Seri', desc: 'Üst üste 3 doğru' },
+      { id: 'speed', icon: '⚡', name: 'Hız Prensesi', desc: 'Süreli quiz tamamla' },
+      { id: 'xp100', icon: '💎', name: '100 XP Elması', desc: 'Toplam 100 XP topla' },
+      { id: 'piano', icon: '🎹', name: 'Piyano Yıldızı', desc: 'Bir şarkıyı tamamla' },
+      { id: 'ear', icon: '👂', name: 'Altın Kulak', desc: '3 notayı kulaktan bul' },
+      { id: 'gamer', icon: '🎮', name: 'Oyun Kaşifi', desc: 'Mini oyun kazan' }
+    ];
+
+    function checkBadges(ctx = {}) {
+      const unlock = (id) => {
+        if (!state.badges.includes(id)) {
+          state.badges.push(id);
+          const b = BADGES.find(x => x.id === id);
+          if (b) {
+            showToast(`Yeni Rozet: ${b.icon} ${b.name}!`, 'emerald');
+            speakText(`Tebrikler! ${b.name} rozetini kazandın!`);
+          }
+        }
+      };
+      if (state.totalCorrect >= 1) unlock('first');
+      if (state.maxCombo >= 3) unlock('combo3');
+      if (ctx.timedFinished) unlock('speed');
+      if (state.xp >= 100) unlock('xp100');
+      if (state.pianoSongsCompleted >= 1) unlock('piano');
+      if (state.earCorrect >= 3) unlock('ear');
+      if (state.gamesWon >= 1) unlock('gamer');
+      saveState();
+      updateHeaderStats();
+    }
+
+    // ==============================
+    // MASSIVE QUESTION BANK GENERATOR (20x+ -> 60-80+ per grade/subject)
+    // ==============================
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function makePairQuestions(pairs, askForward, askBackward, count = 72) {
+      const out = [];
+      pairs.forEach((p, idx) => {
+        // Forward
+        const distractorsF = shuffle(pairs.filter((_, i) => i !== idx)).slice(0, 3).map(x => x[1]);
+        const optsF = shuffle([p[1], ...distractorsF]);
+        out.push({
+          q: askForward(p[0]),
+          opts: optsF,
+          ans: optsF.indexOf(p[1]),
+          exp: `${p[0]} → ${p[1]}. (${p[2] || 'Harika bilgi!'})`
+        });
+        // Backward
+        const distractorsB = shuffle(pairs.filter((_, i) => i !== idx)).slice(0, 3).map(x => x[0]);
+        const optsB = shuffle([p[0], ...distractorsB]);
+        out.push({
+          q: askBackward(p[1]),
+          opts: optsB,
+          ans: optsB.indexOf(p[0]),
+          exp: `${p[1]} → ${p[0]}. (${p[2] || 'Süper hatırladın!'})`
+        });
+      });
+      return out.slice(0, count);
+    }
+
+    function genMathQuestions(grade, count = 80) {
+      const qs = [];
+      const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+      const makeOpts = (correct, spread = 8) => {
+        const set = new Set([correct]);
+        while (set.size < 4) {
+          const delta = rand(1, spread) * (Math.random() < 0.5 ? 1 : -1);
+          const cand = correct + delta;
+          if (cand >= 0 && cand !== correct) set.add(cand);
+        }
+        const opts = shuffle([...set]);
+        return { opts: opts.map(String), ans: opts.indexOf(correct) };
+      };
+
+      for (let i = 0; i < count; i++) {
+        const kind = i % 4;
+        if (grade === 5) {
+          if (kind === 0) {
+            const a = rand(120, 899), b = rand(110, 499), c = a + b;
+            const o = makeOpts(c, 30);
+            qs.push({ q: `${a} + ${b} işleminin sonucu kaçtır?`, ...o, exp: `${a} + ${b} = ${c}.` });
+          } else if (kind === 1) {
+            const b = rand(4, 12), res = rand(6, 25), a = b * res;
+            const o = makeOpts(res, 6);
+            qs.push({ q: `${a} ÷ ${b} bölme işleminin sonucu kaçtır?`, ...o, exp: `${b} × ${res} = ${a} olduğu için cevap ${res}.` });
+          } else if (kind === 2) {
+            const k = rand(5, 18);
+            const per = 4 * k;
+            const o = makeOpts(per, 12);
+            qs.push({ q: `Bir kenar uzunluğu ${k} cm olan karenin çevresi kaç cm'dir?`, ...o, exp: `Karenin 4 eşit kenarı vardır: 4 × ${k} = ${per} cm.` });
+          } else {
+            const num = rand(1, 4), den = rand(num + 1, 7), mul = rand(2, 6);
+            const correct = `${num * mul}/${den * mul}`;
+            const opts = shuffle([correct, `${num * mul + 1}/${den * mul}`, `${num * mul}/${den * mul + 2}`, `${num + mul}/${den + mul}`]);
+            qs.push({ q: `${num}/${den} kesrine denk olan kesir aşağıdakilerden hangisidir?`, opts, ans: opts.indexOf(correct), exp: `Pay ve paydayı ${mul} ile genişletirsek ${correct} bulunur.` });
+          }
+        } else if (grade === 6) {
+          if (kind === 0) {
+            const base = rand(2, 9), exp = rand(2, 3), val = Math.pow(base, exp);
+            const o = makeOpts(val, Math.max(8, Math.floor(val * 0.25)));
+            qs.push({ q: `${base}^${exp} üslü ifadesinin değeri kaçtır?`, ...o, exp: `${base} sayısını ${exp} kez çarparsak ${val} olur.` });
+          } else if (kind === 1) {
+            const a = rand(10, 40), b = rand(2, 9), c = rand(2, 8), val = a + b * c;
+            const o = makeOpts(val, 10);
+            qs.push({ q: `${a} + ${b} × ${c} işleminin sonucu kaçtır?`, ...o, exp: `İşlem önceliğine göre önce çarpma: ${b}×${c}=${b*c}, sonra ${a}+${b*c}=${val}.` });
+          } else if (kind === 2) {
+            const w = rand(4, 15), h = rand(3, 12), area = w * h;
+            const o = makeOpts(area, 12);
+            qs.push({ q: `Kenarları ${w} cm ve ${h} cm olan dikdörtgenin alanı kaç cm²'dir?`, ...o, exp: `Dikdörtgen alanı = kısa kenar × uzun kenar = ${w} × ${h} = ${area} cm².` });
+          } else {
+            const n = rand(2, 12), p = rand(2, 5);
+            const o = makeOpts(n * p, 10);
+            qs.push({ q: `${n} ve ${n * p} sayılarının en küçük ortak katı (EKOK) kaçtır?`, ...o, exp: `${n * p}, ${n} sayısının tam katı olduğu için EKOK = ${n * p}.` });
+          }
+        } else if (grade === 7) {
+          if (kind === 0) {
+            const a = rand(-18, -2), b = rand(3, 25), val = a + b;
+            const optsSet = new Set([val, val + 2, val - 2, a - b]);
+            while (optsSet.size < 4) optsSet.add(val + rand(-6, 6));
+            const opts = shuffle([...optsSet]);
+            qs.push({ q: `(${a}) + (+${b}) işleminin sonucu kaçtır?`, opts: opts.map(String), ans: opts.indexOf(val), exp: `Tam sayılarda toplama: ${a} + ${b} = ${val}.` });
+          } else if (kind === 1) {
+            const pctList = [10, 20, 25, 50];
+            const pct = pctList[rand(0, 3)];
+            const base = rand(2, 12) * 20;
+            const val = (base * pct) / 100;
+            const o = makeOpts(val, 15);
+            qs.push({ q: `${base} sayısının %${pct}'si kaçtır?`, ...o, exp: `${base} × ${pct} ÷ 100 = ${val}.` });
+          } else if (kind === 2) {
+            const x = rand(2, 12), a = rand(2, 6), b = rand(1, 15), rhs = a * x + b;
+            const o = makeOpts(x, 4);
+            qs.push({ q: `${a}x + ${b} = ${rhs} denkleminde x kaçtır?`, ...o, exp: `${a}x = ${rhs - b} → x = ${x}.` });
+          } else {
+            const k = rand(3, 14), val = (k - 2) * 180;
+            const o = makeOpts(val, 180);
+            qs.push({ q: `${k} kenarlı bir çokgenin iç açıları toplamı kaç derecedir?`, ...o, exp: `Formül (n - 2) × 180° = (${k} - 2) × 180° = ${val}°.` });
+          }
+        } else {
+          if (kind === 0) {
+            const k = rand(4, 15), sq = k * k;
+            const o = makeOpts(k, 4);
+            qs.push({ q: `√${sq} kareköklü ifadesinin değeri kaçtır?`, ...o, exp: `${k} × ${k} = ${sq} olduğu için √${sq} = ${k}.` });
+          } else if (kind === 1) {
+            const b = rand(2, 5), e1 = rand(2, 6), e2 = rand(2, 5);
+            const corr = `${b}^${e1 + e2}`;
+            const opts = shuffle([corr, `${b}^${e1 * e2}`, `${b * 2}^${e1 + e2}`, `${b}^${Math.abs(e1 - e2) + 1}`]);
+            qs.push({ q: `${b}^${e1} × ${b}^${e2} işleminin sonucu hangisidir?`, opts, ans: opts.indexOf(corr), exp: `Tabanlar aynıysa çarpmada üsler toplanır: ${e1} + ${e2} = ${e1 + e2}.` });
+          } else if (kind === 2) {
+            const r = rand(2, 8), m1 = r * 2, m2 = r * 3;
+            const o = makeOpts(r, 4);
+            qs.push({ q: `${m1} ve ${m2} sayılarının EBOB'u kaçtır?`, ...o, exp: `${m1} = 2×${r}, ${m2} = 3×${r} olduğu için EBOB = ${r}.` });
+          } else {
+            const a = rand(1, 5), b = rand(1, 9), c = rand(2, 5), d = rand(1, 6);
+            const val = a * d + b;
+            const o = makeOpts(val, 10);
+            qs.push({ q: `y = ${a}x + ${b} doğrusal denkleminde x = ${d} için y kaçtır?`, ...o, exp: `y = ${a}×${d} + ${b} = ${val}.` });
+          }
+        }
+      }
+      return qs;
+    }
+
+    // Large curated knowledge banks (30-40 pairs each -> 60-80 bidirectional questions per subject!)
+    const EN_PAIRS = [
+      ['Apple', 'Elma'], ['Book', 'Kitap'], ['School', 'Okul'], ['Teacher', 'Öğretmen'], ['Student', 'Öğrenci'],
+      ['Library', 'Kütüphane'], ['Hospital', 'Hastane'], ['Sunny', 'Güneşli'], ['Rainy', 'Yağmurlu'], ['Snowy', 'Karlı'],
+      ['Windy', 'Rüzgarlı'], ['Happy', 'Mutlu'], ['Brave', 'Cesur'], ['Honest', 'Dürüst'], ['Generous', 'Cömert'],
+      ['Stubborn', 'İnatçı'], ['Friendly', 'Arkadaş canlısı'], ['Butterfly', 'Kelebek'], ['Rainbow', 'Gökkuşağı'], ['Star', 'Yıldız'],
+      ['Piano', 'Piyano'], ['Music', 'Müzik'], ['Science', 'Fen Bilimleri'], ['History', 'Tarih'], ['Geography', 'Coğrafya'],
+      ['Math', 'Matematik'], ['Morning', 'Sabah'], ['Evening', 'Akşam'], ['Breakfast', 'Kahvaltı'], ['Holiday', 'Tatil'],
+      ['Journey', 'Yolculuk'], ['Environment', 'Çevre'], ['Recycle', 'Geri dönüştürmek'], ['Protect', 'Korumak'], ['Slice', 'Dilimlemek'],
+      ['Chop', 'Doğramak'], ['Boil', 'Haşlamak'], ['Support', 'Desteklemek'], ['Invite', 'Davet etmek'], ['Accept', 'Kabul etmek']
+    ];
+
+    const TR_ZIT_PAIRS = [
+      ['Geniş', 'Dar'], ['Sıcak', 'Soğuk'], ['Uzun', 'Kısa'], ['Ağır', 'Hafif'], ['Büyük', 'Küçük'],
+      ['Taze', 'Bayat'], ['Yüksek', 'Alçak'], ['Erken', 'Geç'], ['Açık', 'Kapalı'], ['Sert', 'Yumuşak'],
+      ['Kolay', 'Zor'], ['Hızlı', 'Yavaş'], ['Temiz', 'Kirli'], ['Zengin', 'Fakir'], ['Cesur', 'Korkak'],
+      ['Cömert', 'Cimri'], ['Barış', 'Savaş'], ['Dost', 'Düşman'], ['Giriş', 'Çıkış'], ['Başlamak', 'Bitirmek'],
+      ['Doğru', 'Yanlış'], ['İleri', 'Geri'], ['Sağ', 'Sol'], ['Alt', 'Üst'], ['İnce', 'Kalın'],
+      ['Yeni', 'Eski'], ['Aydınlık', 'Karanlık'], ['Kuru', 'Islak'], ['Çok', 'Az'], ['Güzel', 'Çirkin'],
+      ['Sık', 'Seyrek'], ['Dolu', 'Boş'], ['Gerçek', 'Hayal'], ['Üretmek', 'Tüketmek'], ['Kâr', 'Zarar']
+    ];
+
+    const TR_ES_PAIRS = [
+      ['Okul', 'Mektep'], ['Öğrenci', 'Talebe'], ['Hediye', 'Armağan'], ['Cevap', 'Yanıt'], ['Soru', 'Sual'],
+      ['Kelime', 'Sözcük'], ['Cümle', 'Tümce'], ['Kırmızı', 'Al'], ['Beyaz', 'Ak'], ['Siyah', 'Kara'],
+      ['Rüzgar', 'Yel'], ['Yıl', 'Sene'], ['Hızlı', 'Çabuk'], ['Güzel', 'Hoş'], ['Doktor', 'Hekim'],
+      ['Öğretmen', 'Muallim'], ['Misafir', 'Konuk'], ['Zaman', 'Vakit'], ['Güz', 'Sonbahar'], ['Görev', 'Vazife'],
+      ['Olay', 'Hadise'], ['Nehir', 'Irmak'], ['Kıyı', 'Sahil'], ['Yürek', 'Kalp'], ['Özlem', 'Hasret']
+    ];
+
+    const FEN_PAIRS = [
+      ['Dinamometre', 'Kuvveti ölçen araç'], ['Newton', 'Kuvvetin birimi'], ['Mitokondri', 'Hücrede enerji üretir'],
+      ['Kloroplast', 'Bitkide fotosentez yapar'], ['Ribozom', 'Protein sentezi yapar'], ['Termometre', 'Sıcaklığı ölçer'],
+      ['Jüpiter', 'En büyük gezegen'], ['Merkür', 'Güneş\'e en yakın gezegen'], ['Satürn', 'Halkalarıyla ünlü gezegen'],
+      ['Mars', 'Kızıl gezegen'], ['Ay', 'Dünya\'nın doğal uydusu'], ['Güneş', 'Isı ve ışık kaynağımız yıldız'],
+      ['Buharlaşma', 'Sıvının gaza geçmesi'], ['Yoğuşma', 'Gazın sıvıya geçmesi'], ['Erime', 'Katının sıvıya geçmesi'],
+      ['Donma', 'Sıvının katıya geçmesi'], ['Sürtünme', 'Hareketi zorlaştıran kuvvet'], ['Bakır', 'İyi bir elektrik iletkeni'],
+      ['Plastik', 'Elektrik yalıtkanı madde'], ['DNA', 'Hücrenin yönetici molekülü'], ['Adenin', 'DNA\'da Timin ile eşleşir'],
+      ['Guanin', 'DNA\'da Sitozin ile eşleşir'], ['Asit', 'pH değeri 0-7 arası olan madde'], ['Baz', 'pH değeri 7-14 arası olan madde'],
+      ['Kütle', 'Değişmeyen madde miktarı'], ['Ağırlık', 'Cisme etki eden yer çekimi'], ['Ses', 'Boşlukta yayılamayan dalga'],
+      ['Prizma', 'Beyaz ışığı 7 renge ayırır'], ['Ampul', 'Elektriği ışığa çevirir'], ['Pil', 'Devreye enerji sağlayan kaynak']
+    ];
+
+    const SOSYAL_PAIRS = [
+      ['Sümerler', 'Yazıyı icat eden uygarlık'], ['Lidyalılar', 'Parayı icat eden uygarlık'], ['Hititler', 'Pankuş meclisini kuran uygarlık'],
+      ['Frigler', 'Tarıma önem veren ve fibulayı bulan'], ['Urartular', 'Taş işçiliği ve sulama kanalları'], ['İyonlar', 'Deniz ticareti ve bilimle uğraşanlar'],
+      ['İpek Yolu', 'Çin\'den Avrupa\'ya tarihi ticaret yolu'], ['Kral Yolu', 'Sardes\'ten Susa\'ya uzanan yol'], ['İstanbul\'un Fethi', '1453 - Yeni Çağ\'ın başlangıcı'],
+      ['TBMM\'nin Açılışı', '23 Nisan 1920'], ['Cumhuriyetin İlanı', '29 Ekim 1923'], ['Samsun\'a Çıkış', '19 Mayıs 1919'],
+      ['Büyük Taarruz', '30 Ağustos 1922 Zafer Bayramı'], ['Amasya Genelgesi', 'Milli Mücadele\'nin yol haritası'], ['Anayasa', 'Devletin en üst hukuk belgesi'],
+      ['İstimalet', 'Osmanlı\'nın hoşgörü politikası'], ['Coğrafi Keşifler', 'Yeni kıta ve deniz yollarının bulunması'], ['Lozan Antlaşması', 'Yeni Türkiye\'nin uluslararası tapusu'],
+      ['Halkçılık', 'Toplumsal eşitlik ve ayrıcalıksızlık'], ['Laiklik', 'Din ve devlet işlerinin ayrılması'], ['Devletçilik', 'Ekonomide devletin yatırım rolü'],
+      ['Milliyetçilik', 'Ulusal birlik ve bağımsızlık'], ['Cumhuriyetçilik', 'Milli egemenlik ve seçim'], ['Ankara', 'Türkiye\'nin başkenti'],
+      ['Ekvator', 'Dünya\'yı iki eşit yarım küreye böler'], ['Karadeniz İklimi', 'Her mevsim yağışlı iklim'], ['Karasal İklim', 'Yazlar sıcak, kışlar soğuk iklim'],
+      ['Akdeniz İklimi', 'Yazlar kurak, kışlar ılık iklim']
+    ];
+
+    const DIN_PAIRS = [
+      ['Tevhid', 'Allah\'ın bir ve tek olması inancı'], ['İhlas Suresi', 'Allah\'ın birliğini anlatan kısa sure'], ['Oruç', 'Sabrı ve şükrü öğreten Ramazan ibadeti'],
+      ['Sahur', 'İmsaktan önce yenen yemek'], ['İftar', 'Akşam ezanıyla oruç açma vakti'], ['Sıdk', 'Peygamberlerin doğru sözlü olması'],
+      ['Emanet', 'Peygamberlerin güvenilir olması'], ['Fetanet', 'Peygamberlerin akıllı ve zeki olması'], ['İsmet', 'Peygamberlerin günahsız olması'],
+      ['Tebliğ', 'Vahyi insanlara eksiksiz iletmesi'], ['El-Emin', 'Hz. Muhammed\'in güvenilir lakabı'], ['Abdest', 'Namazdan önce alınan temizlik'],
+      ['Cebrail', 'Vahiy getiren büyük melek'], ['Mikail', 'Doğa olaylarıyla görevli melek'], ['İsrafil', 'Sûr\'a üfleyecek melek'],
+      ['Azrail', 'Eceli gelenlerin ruhunu alan melek'], ['Kâbe', 'Mekke\'de bulunan kutsal kıble'], ['Hac', 'Ömürde bir kez yapılan farz ibadet'],
+      ['Kurban', 'Paylaşma ve kardeşlik ibadeti'], ['Kader', 'Allah\'ın her şeyi ölçüyle planlaması'], ['Kaza', 'Planın zamanı gelince gerçekleşmesi'],
+      ['Tevekkül', 'Çalışıp sonucu Allah\'a bırakmak'], ['Zekât', 'Malın 1/40\'ını ihtiyaç sahibine vermek'], ['Sadaka', 'Gönüllü yapılan her türlü iyilik'],
+      ['Güler Yüz', 'En kolay ve güzel sadaka örneği'], ['Namaz', 'Günde beş vakit kılınan ibadet']
+    ];
+
+    const BILISIM_PAIRS = [
+      ['Algoritma', 'Problemi çözen adım adım plan'], ['Döngü (Loop)', 'İşlemi tekrar tekrar çalıştıran blok'], ['Koşul (If-Else)', 'Şarta bağlı karar veren yapı'],
+      ['Donanım', 'Bilgisayarın elle tutulan parçaları'], ['Yazılım', 'Bilgisayarı çalıştıran programlar'], ['Güçlü Şifre', 'Harf, rakam ve sembol içeren parola'],
+      ['Siber Zorbalık', 'İnternette birini üzme veya incitme'], ['Telif Hakkı', 'Eser sahibinin yasal koruma hakkı'], ['Dijital Ayak İzi', 'İnternette bırakılan kalıcı kayıtlar'],
+      ['Yapay Zeka', 'Veriden örüntü öğrenen sistemler'], ['Prompt', 'Yapay zekaya verilen net komut'], ['Klavye', 'Metin girişi yapan donanım'],
+      ['Monitör', 'Görüntüyü gösteren çıkış birimi'], ['RAM', 'Geçici ve hızlı bellek birimi'], ['Hata Ayıklama', 'Koddaki sorunu bulup düzeltme'],
+      ['Yedekleme', 'Verileri güvenli yerde saklama'], ['Phishing (Oltalama)', 'Sahte mesajla şifre çalma yöntemi'], ['Kişisel Veri', 'Ad, telefon, adres gibi özel bilgiler']
+    ];
+
+    function buildQuestionPool(subjectId, grade) {
+      if (subjectId === 'matematik') return genMathQuestions(grade, 80);
+      if (subjectId === 'ingilizce') {
+        return makePairQuestions(
+          EN_PAIRS,
+          (en) => `"${en}" kelimesinin Türkçe anlamı nedir?`,
+          (tr) => `"${tr}" kelimesinin İngilizcesi hangisidir?`,
+          80
+        );
+      }
+      if (subjectId === 'turkce') {
+        const q1 = makePairQuestions(TR_ZIT_PAIRS, (w) => `"${w}" sözcüğünün zıt anlamlısı hangisidir?`, (w) => `Hangi sözcük "${w}" ile zıt anlamlıdır?`, 44);
+        const q2 = makePairQuestions(TR_ES_PAIRS, (w) => `"${w}" sözcüğünün eş anlamlısı hangisidir?`, (w) => `Hangi sözcük "${w}" ile eş anlamlıdır?`, 36);
+        return [...q1, ...q2];
+      }
+      if (subjectId === 'fen') {
+        return makePairQuestions(FEN_PAIRS, (k) => `"${k}" ile ilgili doğru ifade hangisidir?`, (v) => `"${v}" tanımına karşılık gelen kavram hangisidir?`, 60);
+      }
+      if (subjectId === 'sosyal') {
+        return makePairQuestions(SOSYAL_PAIRS, (k) => `"${k}" hakkında doğru bilgi hangisidir?`, (v) => `"${v}" ifadesi hangisine aittir?`, 56);
+      }
+      if (subjectId === 'din') {
+        return makePairQuestions(DIN_PAIRS, (k) => `"${k}" kavramının anlamı nedir?`, (v) => `"${v}" tanımı hangi kavrama aittir?`, 52);
+      }
+      if (subjectId === 'bilisim') {
+        return makePairQuestions(BILISIM_PAIRS, (k) => `"${k}" ne anlama gelir?`, (v) => `"${v}" hangi bilişim kavramıdır?`, 36);
+      }
+      return [];
+    }
+
+    // ==============================
+    // SUBJECT METADATA
+    // ==============================
+    const GRADE_INFO = {
+      5: '5. Sınıf • Türkiye Yüzyılı Maarif Modeli',
+      6: '6. Sınıf • Türkiye Yüzyılı Maarif Modeli',
+      7: '7. Sınıf • Türkiye Yüzyılı Maarif Modeli',
+      8: '8. Sınıf • LGS Hazırlık Programı'
+    };
+
+    const SUBJECTS = [
+      {
+        id: 'matematik', name: 'Matematik', emoji: '🧮',
+        gradient: 'from-pink-500 to-rose-500', softBg: 'bg-pink-50 border-pink-200 text-pink-700',
+        desc: 'Sayılar, kesirler, geometri, cebir ve eğlenceli problem çözme!',
+        lessons: {
+          5: [
+            { title: 'Doğal Sayılarda Bölükler', body: 'Büyük sayıları sağdan sola üçerli gruplara ayırırız: Birler, Binler ve Milyonlar bölüğü.', tip: 'Örnek: 45 208 019 → "45 milyon 208 bin 19".' },
+            { title: 'Kesirler ve Denk Kesirler', body: 'Pay ve paydayı aynı sayıyla çarpıp bölerek denk kesir elde ederiz.', tip: '1/2 = 2/4 = 3/6 hepsi aynı yarımı gösterir!' }
+          ],
+          6: [
+            { title: 'Üslü İfadeler', body: 'Bir sayının kendisiyle tekrarlı çarpımını kısa yazmak için üs kullanırız.', tip: '2³ = 2 × 2 × 2 = 8 (2×3 değildir!).' },
+            { title: 'İşlem Önceliği', body: 'Önce üslü sayılar, sonra parantez, ardından çarpma-bölme, en son toplama-çıkarma yapılır.', tip: 'Kodlama: ÜPÇBTT!' }
+          ],
+          7: [
+            { title: 'Tam Sayılarla Toplama', body: 'Aynı işaretliler toplanır, zıt işaretliler çıkarılıp büyüğün işareti konur.', tip: '-4 + 9 = +5.' },
+            { title: 'Yüzdeler', body: 'Paydası 100 olan kesirleri % sembolü ile gösteririz.', tip: '200\'ün %25\'i → 200 ÷ 4 = 50.' }
+          ],
+          8: [
+            { title: 'EBOB ve EKOK', body: 'Parçadan bütüne EKOK, bütünden parçaya EBOB kullanılır.', tip: 'Aynı anda zil çalması → EKOK!' },
+            { title: 'Kareköklü İfadeler', body: 'Tam kare sayılar (1, 4, 9, 16, 25...) kök dışına tam çıkar.', tip: '√64 = 8, √81 = 9.' }
+          ]
+        }
+      },
+      {
+        id: 'turkce', name: 'Türkçe', emoji: '📖',
+        gradient: 'from-fuchsia-500 to-purple-600', softBg: 'bg-fuchsia-50 border-fuchsia-200 text-fuchsia-700',
+        desc: 'Eş-zıt anlam, mecaz, yazım kuralları, okuma ve dil bilgisi!',
+        lessons: {
+          5: [
+            { title: 'Gerçek, Mecaz ve Terim Anlam', body: 'İlk akla gelen anlam gerçek, soyut/değişmiş anlam mecaz, bilim/sanat anlamı terimdir.', tip: '"Ağır çanta" (gerçek) • "Ağır sözler" (mecaz).' },
+            { title: 'Bağlaç Olan "de / da"', body: 'Cümleden çıkarınca anlam bozulmuyorsa bağlaçtır ve daima ayrı yazılır!', tip: '"Ben de geldim" → "Ben geldim" mantıklı.' }
+          ],
+          6: [
+            { title: 'Sıfat ve Zamir', body: 'Sıfat ismin önünde onu niteler, zamir ise ismin yerini tutar.', tip: '"Mavi kalem" (sıfat) • "O geldi" (zamir).' },
+            { title: 'Sesteş (Eş Sesli) Kelimeler', body: 'Yazılışları aynı ama anlamları tamamen farklı kelimelerdir.', tip: 'Yüz, çay, gül, kaz, ben...' }
+          ],
+          7: [
+            { title: 'Fiiller ve Kip Ekleri', body: 'Haber kipleri zaman bildirir; dilek kipleri şart, istek, gereklilik ve emir bildirir.', tip: '-malı/-meli = gereklilik kipi.' },
+            { title: 'Zarflar', body: 'Fiilleri durum, zaman, yer-yön veya miktar açısından etkiler.', tip: '"Gülerek konuştu" → durum zarfı.' }
+          ],
+          8: [
+            { title: 'Fiilimsiler', body: 'İsim-fiil (-ma, -ış, -mak), sıfat-fiil (an-ası-mez-ar-dik-ecek-miş) ve zarf-fiil.', tip: 'Kodlama: Mayışmak!' },
+            { title: 'Cümlenin Ögeleri', body: 'Önce yüklem bulunur, sonra kim/ne ile özne bulunur.', tip: 'Yüklem cümlenin kalbidir.' }
+          ]
+        }
+      },
+      {
+        id: 'fen', name: 'Fen Bilimleri', emoji: '🔬',
+        gradient: 'from-emerald-400 to-teal-500', softBg: 'bg-emerald-50 border-emerald-200 text-emerald-700',
+        desc: 'Uzay, gezegenler, hücre, kuvvet, elektrik ve deneyler!',
+        lessons: {
+          5: [
+            { title: 'Güneş, Dünya ve Ay', body: 'Güneş yıldız, Dünya gezegen, Ay doğal uydudur.', tip: 'Güneş > Dünya > Ay.' },
+            { title: 'Kuvvet ve Dinamometre', body: 'Kuvvet dinamometre ile ölçülür, birimi Newton (N)\'dur.', tip: 'Buzda sürtünme çok azdır!' }
+          ],
+          6: [
+            { title: 'Gezegenler', body: 'İç 4 gezegen karasal, dış 4 gezegen gazsaldır.', tip: 'En büyük gezegen: Jüpiter!' },
+            { title: 'Ses ve Madde', body: 'Ses boşlukta yayılamaz; en hızlı katılarda yayılır.', tip: 'Uzayda ses duyulmaz.' }
+          ],
+          7: [
+            { title: 'Hücre Organelleri', body: 'Mitokondri enerji üretir, kloroplast bitki hücresinde fotosentez yapar.', tip: 'Hücre duvarı sadece bitkide!' },
+            { title: 'Kütle ve Ağırlık', body: 'Kütle değişmez; ağırlık yer çekimine bağlıdır.', tip: 'Ay\'da kütlen aynı kalır!' }
+          ],
+          8: [
+            { title: 'Mevsimlerin Oluşumu', body: 'Eksen eğikliği (23°27\') ve Güneş etrafında dolanma mevsimleri oluşturur.', tip: '21 Haziran: KYK\'de yaz!' },
+            { title: 'DNA ve Bazlar', body: 'Adenin ↔ Timin, Guanin ↔ Sitozin eşleşir.', tip: 'KediGeni: K > D > G > N.' }
+          ]
+        }
+      },
+      {
+        id: 'sosyal', name: 'Sosyal Bilgiler', name8: 'T.C. İnkılap Tarihi', emoji: '🌍',
+        gradient: 'from-amber-400 to-orange-500', softBg: 'bg-amber-50 border-amber-200 text-amber-800',
+        desc: 'Tarih, coğrafya, uygarlıklar, haklarımız ve Türkiye!',
+        lessons: {
+          5: [
+            { title: 'İlk Çağ Uygarlıkları', body: 'Sümerler yazıyı, Lidyalılar parayı icat etti.', tip: 'Tarih çağları yazıyla başlar.' },
+            { title: 'Hak ve Sorumluluk', body: 'Eğitim almak hakkımız, ödev yapmak sorumluluğumuzdur.', tip: 'Her rolümüzün kuralları vardır.' }
+          ],
+          6: [
+            { title: 'Türkiye\'nin Konumu', body: '36°-42° Kuzey paralelleri ve 26°-45° Doğu meridyenleri arasındadır.', tip: 'Kuzey Yarım Küre\'deyiz.' },
+            { title: 'İpek Yolu', body: 'Çin\'den Avrupa\'ya uzanan tarihi ticaret ve kültür yolu.', tip: 'Kervanlar hem mal hem kültür taşıdı.' }
+          ],
+          7: [
+            { title: 'Osmanlı Kuruluşu', body: '1299\'da Osman Bey tarafından Söğüt-Domaniç\'te kuruldu.', tip: 'İstimalet = hoşgörü politikası.' },
+            { title: 'Coğrafi Keşifler', body: 'Yeni kıtalar ve okyanus ticaret yolları bulundu.', tip: '1453 İstanbul\'un Fethi → Yeni Çağ.' }
+          ],
+          8: [
+            { title: 'Milli Mücadele', body: '19 Mayıs 1919\'da Samsun\'a çıkışla başladı, 23 Nisan 1920\'de TBMM açıldı.', tip: 'Amasya Genelgesi yol haritasıdır.' },
+            { title: 'Atatürk İlkeleri', body: 'Cumhuriyetçilik, Milliyetçilik, Halkçılık, Devletçilik, Laiklik, İnkılapçılık.', tip: 'Eşitlik → Halkçılık!' }
+          ]
+        }
+      },
+      {
+        id: 'ingilizce', name: 'İngilizce', emoji: '🇬🇧',
+        gradient: 'from-sky-400 to-indigo-500', softBg: 'bg-sky-50 border-sky-200 text-sky-700',
+        desc: 'Günlük İngilizce, 80 kelimelik eşleştirme quizleri ve kalıplar!',
+        lessons: {
+          5: [
+            { title: 'Tanışma & Dersler', body: 'My name is Defne Elif. I like Music and Science!', tip: 'Science = Fen • Art = Resim.' },
+            { title: 'Günlük Rutinler', body: 'Wake up, have breakfast, go to school, play piano.', tip: 'He/She/It\'te fiile -s gelir.' }
+          ],
+          6: [
+            { title: 'Weather & Feelings', body: 'What is the weather like? It is sunny and warm.', tip: 'Sunny → happy!' },
+            { title: 'Past Tense', body: 'Düzenli fiiller -ed alır; düzensizlerde go → went.', tip: 'Yesterday = dün.' }
+          ],
+          7: [
+            { title: 'Personality', body: 'Honest (dürüst), generous (cömert), brave (cesur).', tip: 'What is she like? (Kişilik).' },
+            { title: 'Comparatives', body: 'Kısa sıfatlara -er, uzun sıfatlara more gelir.', tip: 'Faster than / more beautiful than.' }
+          ],
+          8: [
+            { title: 'Invitations', body: 'Would you like to...? • Sure, I\'d love to!', tip: 'Back up = destek olmak.' },
+            { title: 'In the Kitchen', body: 'First, Next, Then, After that, Finally.', tip: 'Slice = dilimle • Chop = doğra.' }
+          ]
+        }
+      },
+      {
+        id: 'din', name: 'Din Kültürü', emoji: '🕌',
+        gradient: 'from-teal-400 to-emerald-600', softBg: 'bg-teal-50 border-teal-200 text-teal-800',
+        desc: 'Allah inancı, ibadetler, peygamberler, melekler ve güzel ahlak.',
+        lessons: {
+          5: [
+            { title: 'Tevhid İnancı', body: 'Allah\'ın bir ve tek olduğuna inanmaktır.', tip: 'İhlas Suresi tevhidi anlatır.' },
+            { title: 'Ramazan ve Oruç', body: 'Sahurdan iftara sabır, şükür ve paylaşma ayıdır.', tip: 'Güzel söz ve yardım çok değerlidir.' }
+          ],
+          6: [
+            { title: 'Peygamberler', body: 'Sıdk (doğruluk), Emanet (güvenilirlik), Fetanet (akıllılık).', tip: 'El-Emin = Güvenilir Muhammed.' },
+            { title: 'Namaz', body: 'Günde 5 vakit kılınır; abdest namazın ön şartıdır.', tip: 'Sabah, öğle, ikindi, akşam, yatsı.' }
+          ],
+          7: [
+            { title: 'Dört Büyük Melek', body: 'Cebrail, Mikail, İsrafil ve Azrail.', tip: 'Kodlama: Ce-Mi-İs-Az.' },
+            { title: 'Hac ve Kurban', body: 'Mekke\'de Kâbe ziyareti hac ibadetidir.', tip: 'Paylaşmayı büyütür.' }
+          ],
+          8: [
+            { title: 'Kader ve Tevekkül', body: 'Önce elinden geleni yap, sonra Allah\'a güven.', tip: 'Planlama = Kader, gerçekleşme = Kaza.' },
+            { title: 'Zekât ve Sadaka', body: 'Zekât oranı altın/nakitte 1/40 (%2,5).', tip: 'Güler yüz bile sadakadır.' }
+          ]
+        }
+      },
+      {
+        id: 'bilisim', name: 'Bilişim & Kodlama', emoji: '💻',
+        gradient: 'from-violet-500 to-indigo-600', softBg: 'bg-violet-50 border-violet-200 text-violet-700',
+        desc: 'Algoritma, güvenli şifre, dijital ayak izi ve yapay zeka!',
+        lessons: {
+          5: [
+            { title: 'Algoritma', body: 'Bir sorunu adım adım çözen net kurallar dizisidir.', tip: 'Her tarif bir algoritmadır!' },
+            { title: 'Güçlü Şifre', body: 'Büyük/küçük harf, rakam ve sembol kullan.', tip: 'Şifreni kimseyle paylaşma!' }
+          ],
+          6: [
+            { title: 'Döngüler', body: 'Tekrarlı işleri kısa kodlarla yapmak için döngü kullanırız.', tip: 'Kare: 4 kez (ileri, 90° dön).' },
+            { title: 'Koşul (If-Else)', body: 'Şarta bağlı karar verme yapısıdır.', tip: 'Yağmur yağıyorsa şemsiye al!' }
+          ],
+          7: [
+            { title: 'Siber Güvenlik', body: 'Siber zorbalık internette başkalarını üzmektir; asla yapma ve bildir.', tip: 'Telif haklarına saygı duy.' }
+          ],
+          8: [
+            { title: 'Yapay Zeka & Ayak İzi', body: 'Yapay zeka bilgisini güvenilir kaynaktan kontrol et, kişisel verini koru.', tip: 'Dijital ayak izi kalıcıdır.' }
+          ]
+        }
+      },
+      {
+        id: 'piyano', name: 'Piyano & Müzik', emoji: '🎹',
+        gradient: 'from-pink-500 via-fuchsia-500 to-violet-500', softBg: 'bg-fuchsia-50 border-fuchsia-200 text-fuchsia-700',
+        desc: 'Gerçek sesli pembe-lila piyano! Serbest çal, şarkı öğren ve nota quiz\'i çöz.',
+        isPiano: true
+      }
+    ];
+
+    // ==============================
+    // UI HELPERS
+    // ==============================
+    function showToast(msg, color = 'pink') {
+      const box = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = {
+        pink: 'bg-pink-500 text-white',
+        emerald: 'bg-emerald-500 text-white',
+        amber: 'bg-amber-400 text-amber-950',
+        rose: 'bg-rose-500 text-white'
+      };
+      el.className = `${colors[color] || colors.pink} px-4 py-2.5 rounded-2xl shadow-lg text-sm font-extrabold animate-slide-in pointer-events-auto`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.3s'; setTimeout(() => el.remove(), 300); }, 2500);
+    }
+
+    function getLevelInfo(xp) {
+      const lvl = Math.floor(xp / 100) + 1;
+      const into = xp % 100;
+      const titles = ['Papatya', 'Kelebek', 'Yıldız', 'Kaşif', 'Bilgin', 'Prenses', 'Efsane'];
+      return { lvl, into, title: titles[Math.min(lvl - 1, titles.length - 1)] };
+    }
+
+    function updateHeaderStats() {
+      document.getElementById('stat-streak').textContent = state.streak;
+      document.getElementById('stat-xp').textContent = state.xp;
+      document.getElementById('stat-badges').textContent = `${state.badges.length}/${BADGES.length}`;
+      const { lvl, into, title } = getLevelInfo(state.xp);
+      document.getElementById('level-num').textContent = lvl;
+      document.getElementById('level-title').textContent = title;
+      document.getElementById('level-bar').style.width = `${Math.max(8, into)}%`;
+      document.getElementById('level-xp-text').textContent = `${into} / 100 XP`;
+      document.getElementById('total-solved-text').textContent = `${state.totalSolved} soru`;
+
+      const icon = document.getElementById('sound-icon');
+      icon.setAttribute('data-lucide', state.soundOn ? 'volume-2' : 'volume-x');
+
+      const vBtn = document.getElementById('btn-voice');
+      vBtn.setAttribute('aria-pressed', String(state.voiceOn));
+      document.getElementById('voice-label').textContent = state.voiceOn ? 'Sesli Rehber: Açık' : 'Sesli Rehber: Kapalı';
+      document.getElementById('voice-label-sm').textContent = state.voiceOn ? 'Açık' : 'Sesli';
+      vBtn.className = state.voiceOn
+        ? 'inline-flex items-center gap-1.5 bg-violet-600 text-white border border-violet-600 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-extrabold transition-all btn-bounce shadow-sm'
+        : 'inline-flex items-center gap-1.5 bg-violet-50 hover:bg-violet-100 border border-violet-200 text-violet-700 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-extrabold transition-all btn-bounce';
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function showView(viewId) {
+      stopQuizTimer();
+      stopBalloonGame();
+      ['view-home', 'view-subject', 'view-memory', 'view-balloon'].forEach(id => {
+        document.getElementById(id).classList.toggle('hidden', id !== `view-${viewId}`);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderHome() {
+      document.getElementById('curriculum-badge').textContent = GRADE_INFO[state.grade];
+      document.querySelectorAll('.grade-btn').forEach(btn => {
+        const g = Number(btn.dataset.grade);
+        btn.className = g === state.grade
+          ? 'grade-btn grade-btn-active px-4 py-2 rounded-2xl text-sm font-extrabold transition-all btn-bounce bg-gradient-to-r from-pink-500 to-fuchsia-500 text-white shadow-md shadow-pink-200'
+          : 'grade-btn px-4 py-2 rounded-2xl text-sm font-extrabold transition-all btn-bounce bg-pink-50 text-pink-700 hover:bg-pink-100';
+      });
+
+      let totalPool = 0;
+      const grid = document.getElementById('subjects-grid');
+      grid.innerHTML = '';
+      SUBJECTS.forEach(s => {
+        const displayName = (state.grade === 8 && s.name8) ? s.name8 : s.name;
+        const poolLen = s.isPiano ? 0 : buildQuestionPool(s.id, state.grade).length;
+        totalPool += poolLen;
+        const badgeText = s.isPiano ? 'İnteraktif' : `${poolLen} Soru`;
+
+        const card = document.createElement('button');
+        card.className = 'card-hover bg-white rounded-3xl p-5 border border-pink-100 shadow-sm text-left flex flex-col gap-3 w-full';
+        card.innerHTML = `
+          <div class="flex items-center justify-between w-full">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${s.gradient} flex items-center justify-center text-2xl shadow-md">${s.emoji}</div>
+            <span class="text-xs font-extrabold px-2.5 py-1 rounded-full border ${s.softBg}">${badgeText}</span>
+          </div>
+          <div>
+            <h3 class="font-black text-slate-800 text-lg leading-tight">${displayName}</h3>
+            <p class="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">${s.desc}</p>
+          </div>
+          <div class="mt-auto pt-1 text-xs font-extrabold text-pink-600 flex items-center gap-1">
+            ${s.isPiano ? 'Stüdyoyu Aç' : 'Derse Başla'} <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </div>
+        `;
+        card.addEventListener('click', () => openSubject(s.id));
+        grid.appendChild(card);
+      });
+      document.getElementById('total-bank-badge').textContent = `${totalPool} Soru Bu Sınıfta Hazır`;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // ==============================
+    // SUBJECT VIEW
+    // ==============================
+    let activePool = [];
+
+    function openSubject(id) {
+      state.subjectId = id;
+      const s = SUBJECTS.find(x => x.id === id);
+      if (!s) return;
+      const displayName = (state.grade === 8 && s.name8) ? s.name8 : s.name;
+      document.getElementById('subject-grade-pill').textContent = `${state.grade}. Sınıf`;
+      document.getElementById('subject-emoji').textContent = s.emoji;
+      document.getElementById('subject-title').textContent = displayName;
+      document.getElementById('subject-desc').textContent = s.desc;
+      document.getElementById('subject-banner').className = `rounded-[2rem] p-6 sm:p-8 text-white shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-6 bg-gradient-to-br ${s.gradient}`;
+
+      const tabsEl = document.getElementById('subject-mode-tabs');
+      if (s.isPiano) {
+        tabsEl.classList.add('hidden');
+        hideAllSubjectPanels();
+        document.getElementById('piano-studio').classList.remove('hidden');
+        buildPiano();
+        setPianoMode('free');
+        speakText('Piyano stüdyosuna hoş geldin Defne Elif! İstediğin tuşa basıp müzik yapabilirsin.');
+      } else {
+        activePool = buildQuestionPool(s.id, state.grade);
+        document.getElementById('setup-pool-count').textContent = `${activePool.length}`;
+        tabsEl.classList.remove('hidden');
+        document.getElementById('piano-studio').classList.add('hidden');
+        renderLessons(s);
+        switchSubjectTab('lesson');
+        speakText(`${displayName} dersine hoş geldin.`);
+      }
+      showView('subject');
+    }
+
+    function hideAllSubjectPanels() {
+      ['tab-lesson', 'tab-quiz-setup', 'tab-quiz-play', 'tab-quiz-result', 'piano-studio'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+    }
+
+    function switchSubjectTab(tab) {
+      stopQuizTimer();
+      hideAllSubjectPanels();
+      document.querySelectorAll('.subject-tab').forEach(btn => {
+        btn.className = btn.dataset.tab === tab
+          ? 'subject-tab px-4 py-2 rounded-xl text-sm font-extrabold bg-white text-slate-900 shadow-sm transition-all'
+          : 'subject-tab px-4 py-2 rounded-xl text-sm font-extrabold text-white hover:bg-white/15 transition-all';
+      });
+      document.getElementById(tab === 'lesson' ? 'tab-lesson' : 'tab-quiz-setup').classList.remove('hidden');
+    }
+
+    function renderLessons(s) {
+      const container = document.getElementById('lessons-container');
+      const items = s.lessons[state.grade] || [];
+      container.innerHTML = items.map((l, idx) => `
+        <div class="bg-white rounded-3xl p-6 border border-pink-100 shadow-sm space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-xl bg-pink-100 text-pink-700 font-black text-sm flex items-center justify-center">${idx + 1}</span>
+              <h3 class="font-black text-slate-800 text-lg">${l.title}</h3>
+            </div>
+            <button data-speak-idx="${idx}" class="lesson-speak-btn text-xs font-extrabold bg-violet-50 hover:bg-violet-100 text-violet-700 px-2.5 py-1 rounded-full border border-violet-200 btn-bounce">🔊 Dinle</button>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">${l.body}</p>
+          <div class="bg-amber-50 border border-amber-200/80 rounded-2xl p-3 text-xs sm:text-sm font-bold text-amber-900 flex items-start gap-2">
+            <span>💡</span><span>${l.tip}</span>
+          </div>
+        </div>
+      `).join('');
+      container.querySelectorAll('.lesson-speak-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = items[Number(btn.dataset.speakIdx)];
+          if (item) speakText(`${item.title}. ${item.body} İpucu: ${item.tip}`, true);
+        });
+      });
+    }
+
+    // ==============================
+    // QUIZ ENGINE
+    // ==============================
+    let quizQuestions = [];
+    let quizIdx = 0;
+    let quizScore = 0;
+    let quizCombo = 0;
+    let quizEarnedXp = 0;
+    let quizAnswered = false;
+    let quizTimerHandle = null;
+    let quizTimeLeft = 0;
+
+    function stopQuizTimer() {
+      if (quizTimerHandle) { clearInterval(quizTimerHandle); quizTimerHandle = null; }
+    }
+
+    function startQuiz() {
+      const s = SUBJECTS.find(x => x.id === state.subjectId);
+      if (!s || s.isPiano) return;
+      activePool = buildQuestionPool(s.id, state.grade);
+      quizQuestions = shuffle(activePool).slice(0, Math.min(state.quizCount, activePool.length));
+      quizIdx = 0; quizScore = 0; quizCombo = 0; quizEarnedXp = 0;
+      hideAllSubjectPanels();
+      document.getElementById('tab-quiz-play').classList.remove('hidden');
+      renderQuizQuestion();
+    }
+
+    function readCurrentQuestion(force = false) {
+      const q = quizQuestions[quizIdx];
+      if (!q) return;
+      const letters = ['A', 'B', 'C', 'D'];
+      const optText = q.opts.map((o, i) => `${letters[i]}: ${o}`).join('. ');
+      speakText(`${quizIdx + 1}. soru. ${q.q}. Seçenekler: ${optText}`, force);
+    }
+
+    function renderQuizQuestion() {
+      stopQuizTimer();
+      quizAnswered = false;
+      const q = quizQuestions[quizIdx];
+      document.getElementById('quiz-progress-text').textContent = `Soru ${quizIdx + 1} / ${quizQuestions.length}`;
+      document.getElementById('quiz-progress-bar').style.width = `${((quizIdx + 1) / quizQuestions.length) * 100}%`;
+      document.getElementById('quiz-question').textContent = q.q;
+      document.getElementById('quiz-feedback').classList.add('hidden');
+      document.getElementById('btn-next-question').classList.add('hidden');
+
+      const comboEl = document.getElementById('quiz-combo');
+      comboEl.classList.toggle('hidden', quizCombo < 2);
+      if (quizCombo >= 2) comboEl.textContent = `🔥 ${quizCombo}x`;
+
+      const optsEl = document.getElementById('quiz-options');
+      const letters = ['A', 'B', 'C', 'D'];
+      optsEl.innerHTML = '';
+      q.opts.forEach((opt, i) => {
+        const b = document.createElement('button');
+        b.className = 'quiz-opt text-left p-4 rounded-2xl border-2 border-pink-100 hover:border-pink-400 hover:bg-pink-50/40 font-bold text-slate-700 transition-all flex items-center gap-3 btn-bounce';
+        b.innerHTML = `<span class="w-8 h-8 rounded-xl bg-pink-50 text-pink-600 font-black text-sm flex items-center justify-center shrink-0">${letters[i]}</span><span>${opt}</span>`;
+        b.addEventListener('click', () => handleAnswer(i));
+        optsEl.appendChild(b);
+      });
+
+      const timed = state.quizMode === 'timed';
+      document.getElementById('quiz-timer-badge').classList.toggle('hidden', !timed);
+      document.getElementById('quiz-timer-bar-wrap').classList.toggle('hidden', !timed);
+      document.getElementById('quiz-untimed-badge').classList.toggle('hidden', timed);
+
+      if (timed) {
+        quizTimeLeft = state.quizSec;
+        updateTimerUI();
+        quizTimerHandle = setInterval(() => {
+          quizTimeLeft -= 0.25;
+          if (quizTimeLeft <= 0) {
+            quizTimeLeft = 0; updateTimerUI(); stopQuizTimer(); handleAnswer(-1);
+          } else updateTimerUI();
+        }, 250);
+      }
+
+      if (state.voiceOn) readCurrentQuestion(false);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function updateTimerUI() {
+      const pct = Math.max(0, (quizTimeLeft / state.quizSec) * 100);
+      document.getElementById('quiz-timer-sec').textContent = Math.ceil(quizTimeLeft);
+      const bar = document.getElementById('quiz-timer-bar');
+      bar.style.width = `${pct}%`;
+      bar.className = pct > 50 ? 'timer-bar h-full bg-emerald-500 rounded-full' : pct > 25 ? 'timer-bar h-full bg-amber-500 rounded-full' : 'timer-bar h-full bg-rose-500 rounded-full';
+    }
+
+    function handleAnswer(selectedIdx) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      stopQuizTimer();
+      stopSpeech();
+      const q = quizQuestions[quizIdx];
+      const isCorrect = selectedIdx === q.ans;
+
+      document.querySelectorAll('.quiz-opt').forEach((b, i) => {
+        b.disabled = true;
+        if (i === q.ans) b.className = 'quiz-opt text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 font-black text-emerald-900 flex items-center gap-3';
+        else if (i === selectedIdx) b.className = 'quiz-opt text-left p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 font-black text-rose-900 flex items-center gap-3';
+        else b.className = 'quiz-opt text-left p-4 rounded-2xl border-2 border-slate-100 bg-slate-50 text-slate-400 flex items-center gap-3 opacity-70';
+      });
+
+      state.totalSolved += 1;
+      const fb = document.getElementById('quiz-feedback');
+      fb.classList.remove('hidden');
+
+      if (isCorrect) {
+        quizScore++; quizCombo++;
+        if (quizCombo > state.maxCombo) state.maxCombo = quizCombo;
+        state.totalCorrect++;
+        const gained = (state.quizMode === 'timed' ? 15 : 10) + (quizCombo >= 3 ? 5 : 0);
+        quizEarnedXp += gained; state.xp += gained;
+        playSfx('correct');
+        fb.className = 'rounded-2xl p-4 text-sm leading-relaxed border bg-emerald-50 border-emerald-200 text-emerald-900';
+        fb.innerHTML = `<strong>Harika Defne Elif! (+${gained} XP)</strong> ${q.exp}`;
+        speakText(`Doğru! Harikasın! ${q.exp}`);
+      } else {
+        quizCombo = 0;
+        playSfx('wrong');
+        fb.className = 'rounded-2xl p-4 text-sm leading-relaxed border bg-rose-50 border-rose-200 text-rose-900';
+        fb.innerHTML = `<strong>${selectedIdx === -1 ? 'Süre doldu!' : 'Az kaldı!'}</strong> ${q.exp}`;
+        speakText(`${selectedIdx === -1 ? 'Süre doldu.' : 'Az kaldı.'} ${q.exp}`);
+      }
+
+      checkBadges();
+      const nextBtn = document.getElementById('btn-next-question');
+      nextBtn.classList.remove('hidden');
+      nextBtn.innerHTML = quizIdx === quizQuestions.length - 1 ? 'Sonucu Gör 🏆' : 'Sonraki Soru →';
+    }
+
+    function showQuizResult() {
+      stopQuizTimer();
+      hideAllSubjectPanels();
+      document.getElementById('tab-quiz-result').classList.remove('hidden');
+      const total = quizQuestions.length;
+      const pct = total ? Math.round((quizScore / total) * 100) : 0;
+      document.getElementById('res-correct').textContent = `${quizScore}/${total}`;
+      document.getElementById('res-xp').textContent = `+${quizEarnedXp}`;
+      document.getElementById('res-acc').textContent = `%${pct}`;
+      document.getElementById('result-emoji').textContent = pct >= 80 ? '👑' : pct >= 50 ? '🎉' : '💪';
+      document.getElementById('result-title').textContent = pct >= 80 ? 'Muhteşemsin Defne Elif!' : pct >= 50 ? 'Süper Gidiyorsun!' : 'Harika Deneme!';
+      document.getElementById('result-subtitle').textContent = `Toplam ${total} soruda ${quizScore} doğru yaptın.`;
+      if (pct >= 60) {
+        state.streak++;
+        playSfx('win');
+        if (window.confetti) confetti({ particleCount: 100, spread: 75, origin: { y: 0.6 }, colors: ['#ec4899', '#a855f7', '#fbbf24', '#34d399'] });
+      }
+      speakText(`Quiz bitti! ${total} soruda ${quizScore} doğru yaptın ve ${quizEarnedXp} yıldız puanı kazandın.`);
+      checkBadges({ timedFinished: state.quizMode === 'timed' });
+    }
+
+    // ==============================
+    // INTERACTIVE PIANO STUDIO
+    // ==============================
+    const PIANO_NOTES = [
+      { id: 'C4', tr: 'Do', freq: 261.63, kbd: 'a', black: { id: 'Cs4', tr: 'Do#', freq: 277.18, kbd: 'w' } },
+      { id: 'D4', tr: 'Re', freq: 293.66, kbd: 's', black: { id: 'Ds4', tr: 'Re#', freq: 311.13, kbd: 'e' } },
+      { id: 'E4', tr: 'Mi', freq: 329.63, kbd: 'd', black: null },
+      { id: 'F4', tr: 'Fa', freq: 349.23, kbd: 'f', black: { id: 'Fs4', tr: 'Fa#', freq: 369.99, kbd: 't' } },
+      { id: 'G4', tr: 'Sol', freq: 392.00, kbd: 'g', black: { id: 'Gs4', tr: 'Sol#', freq: 415.30, kbd: 'y' } },
+      { id: 'A4', tr: 'La', freq: 440.00, kbd: 'h', black: { id: 'As4', tr: 'La#', freq: 466.16, kbd: 'u' } },
+      { id: 'B4', tr: 'Si', freq: 493.88, kbd: 'j', black: null },
+      { id: 'C5', tr: 'Do²', freq: 523.25, kbd: 'k', black: null }
+    ];
+    const SONGS = {
+      twinkle: ['C4','C4','G4','G4','A4','A4','G4','F4','F4','E4','E4','D4','D4','C4'],
+      ode: ['E4','E4','F4','G4','G4','F4','E4','D4','C4','C4','D4','E4','E4','D4','D4'],
+      mary: ['E4','D4','C4','D4','E4','E4','E4','D4','D4','D4','E4','G4','G4']
+    };
+    let pianoMode = 'free', currentSongKey = 'twinkle', songIdx = 0, earTargetNote = null;
+
+    function findNote(id) {
+      for (const n of PIANO_NOTES) {
+        if (n.id === id) return n;
+        if (n.black && n.black.id === id) return n.black;
+      }
+      return null;
+    }
+
+    function buildPiano() {
+      const container = document.getElementById('piano-keys');
+      container.innerHTML = '';
+      const showLabels = document.getElementById('toggle-note-labels').checked;
+      PIANO_NOTES.forEach(n => {
+        const white = document.createElement('div');
+        white.className = 'piano-white flex-1 flex flex-col justify-end items-center pb-3 text-pink-900';
+        white.dataset.note = n.id;
+        white.innerHTML = showLabels ? `<span class="text-sm font-black pointer-events-none">${n.tr}</span><span class="text-[10px] font-bold text-pink-400 pointer-events-none">${n.kbd.toUpperCase()}</span>` : '';
+        white.addEventListener('pointerdown', (e) => { e.preventDefault(); triggerPianoNote(n.id, white); });
+        if (n.black) {
+          const bk = document.createElement('div');
+          bk.className = 'piano-black flex flex-col justify-end items-center pb-2 text-white';
+          bk.dataset.note = n.black.id;
+          bk.innerHTML = showLabels ? `<span class="text-[9px] font-bold opacity-85 pointer-events-none">${n.black.tr}</span>` : '';
+          bk.addEventListener('pointerdown', (e) => { e.stopPropagation(); e.preventDefault(); triggerPianoNote(n.black.id, bk); });
+          white.appendChild(bk);
+        }
+        container.appendChild(white);
+      });
+      highlightSongKey();
+    }
+
+    function triggerPianoNote(noteId, el) {
+      const n = findNote(noteId);
+      if (!n) return;
+      playTone(n.freq, 0.7, 'triangle', 0.28);
+      document.getElementById('last-played-note').textContent = `${n.tr} (${n.id})`;
+      const keyEl = el || document.querySelector(`[data-note="${noteId}"]`);
+      if (keyEl) { keyEl.classList.add('active'); setTimeout(() => keyEl.classList.remove('active'), 180); }
+
+      if (pianoMode === 'song') {
+        const seq = SONGS[currentSongKey];
+        if (noteId === seq[songIdx]) {
+          songIdx++; state.xp += 2;
+          if (songIdx >= seq.length) {
+            state.pianoSongsCompleted++; state.xp += 25;
+            showToast('Harika çaldın Defne Elif! (+25 XP) 🎹', 'emerald');
+            speakText('Harika çaldın! Şarkıyı başarıyla tamamladın.');
+            if (window.confetti) confetti({ particleCount: 80, spread: 65, origin: { y: 0.65 } });
+            songIdx = 0; checkBadges();
+          }
+          highlightSongKey();
+        } else if (keyEl) { keyEl.classList.add('wrong'); setTimeout(() => keyEl.classList.remove('wrong'), 220); }
+      } else if (pianoMode === 'ear' && earTargetNote) {
+        if (noteId === earTargetNote) {
+          state.earCorrect++; state.xp += 15;
+          document.getElementById('ear-score').textContent = `Skor: ${state.earCorrect}`;
+          document.getElementById('ear-prompt').textContent = `Doğru! ${n.tr} notasını buldun (+15 XP).`;
+          speakText(`Süper kulak! ${n.tr} notasını doğru buldun.`);
+          earTargetNote = null; checkBadges();
+        } else {
+          document.getElementById('ear-prompt').textContent = `Bu ${n.tr} notasıydı. Tekrar dene!`;
+        }
+      }
+      updateHeaderStats();
+    }
+
+    function setPianoMode(mode) {
+      pianoMode = mode;
+      document.querySelectorAll('.piano-mode-btn').forEach(btn => {
+        btn.className = btn.dataset.pmode === mode
+          ? 'piano-mode-btn px-4 py-2 rounded-xl text-sm font-extrabold bg-gradient-to-r from-pink-500 to-fuchsia-500 text-white shadow-sm btn-bounce'
+          : 'piano-mode-btn px-4 py-2 rounded-xl text-sm font-extrabold bg-pink-50 text-pink-700 hover:bg-pink-100 btn-bounce';
+      });
+      document.getElementById('piano-song-panel').classList.toggle('hidden', mode !== 'song');
+      document.getElementById('piano-ear-panel').classList.toggle('hidden', mode !== 'ear');
+      document.querySelectorAll('.piano-white, .piano-black').forEach(k => k.classList.remove('guide'));
+      if (mode === 'song') { songIdx = 0; highlightSongKey(); }
+      else if (mode === 'ear') { document.getElementById('ear-score').textContent = `Skor: ${state.earCorrect}`; earTargetNote = null; }
+    }
+
+    function highlightSongKey() {
+      document.querySelectorAll('.piano-white, .piano-black').forEach(k => k.classList.remove('guide'));
+      if (pianoMode !== 'song') return;
+      const seq = SONGS[currentSongKey];
+      const nextId = seq[songIdx];
+      const n = findNote(nextId);
+      const el = document.querySelector(`[data-note="${nextId}"]`);
+      if (el) el.classList.add('guide');
+      if (n) document.getElementById('song-next-note').textContent = `${n.tr} (${n.id})`;
+      document.getElementById('song-progress').textContent = `${songIdx + 1} / ${seq.length}`;
+    }
+
+    // ==============================
+    // MINI GAME 1: MEMORY MATCH
+    // ==============================
+    const MEMORY_DECKS = {
+      eng: [['Butterfly','Kelebek'], ['Rainbow','Gökkuşağı'], ['Star','Yıldız'], ['Piano','Piyano'], ['Brave','Cesur'], ['Honest','Dürüst']],
+      music: [['Do','C4'], ['Re','D4'], ['Mi','E4'], ['Fa','F4'], ['Sol','G4'], ['La','A4']],
+      sci: [['Jüpiter','En Büyük'], ['Mars','Kızıl Gezegen'], ['Newton','Kuvvet Birimi'], ['Mitokondri','Enerji Üretir'], ['Kloroplast','Fotosentez'], ['Ay','Doğal Uydu']]
+    };
+    let memDeckKey = 'eng', memFlipped = [], memMatches = 0, memMoves = 0, memLock = false, memPreviewTimer = null;
+
+    function getMemBackIcon() {
+      return state.theme === 'boy' ? '🚀' : '🌸';
+    }
+
+    function startMemoryGame() {
+      if (memPreviewTimer) { clearTimeout(memPreviewTimer); memPreviewTimer = null; }
+      memFlipped = []; memMatches = 0; memMoves = 0; memLock = true;
+      document.getElementById('mem-moves').textContent = '👀 2 sn Bak!';
+      document.getElementById('mem-matches').textContent = 'Eşleşme: 0/6';
+      const pairs = MEMORY_DECKS[memDeckKey];
+      const cards = [];
+      pairs.forEach((p, idx) => {
+        cards.push({ pid: idx, text: p[0] });
+        cards.push({ pid: idx, text: p[1] });
+      });
+      const deck = shuffle(cards);
+      const grid = document.getElementById('memory-grid');
+      grid.innerHTML = '';
+      const backIcon = getMemBackIcon();
+      const createdBtns = [];
+      deck.forEach(c => {
+        const btn = document.createElement('button');
+        btn.className = 'mem-card mem-card-back flipped rounded-2xl border-2 border-pink-200 bg-gradient-to-br from-pink-100 to-violet-100 text-slate-800 font-black text-sm sm:text-base flex items-center justify-center p-2 text-center shadow-sm btn-bounce';
+        btn.textContent = c.text;
+        btn.dataset.pid = c.pid;
+        btn.dataset.text = c.text;
+        btn.addEventListener('click', () => flipMemCard(btn));
+        grid.appendChild(btn);
+        createdBtns.push(btn);
+      });
+
+      // Keep all cards visible for 2 seconds, then flip them face down
+      memPreviewTimer = setTimeout(() => {
+        createdBtns.forEach(btn => {
+          btn.classList.remove('flipped');
+          btn.textContent = backIcon;
+        });
+        memLock = false;
+        document.getElementById('mem-moves').textContent = 'Hamle: 0';
+        memPreviewTimer = null;
+      }, 2000);
+    }
+
+    function flipMemCard(btn) {
+      if (memLock || btn.classList.contains('flipped') || btn.classList.contains('matched')) return;
+      btn.classList.add('flipped');
+      btn.textContent = btn.dataset.text;
+      playTone(440, 0.08, 'sine', 0.12);
+      memFlipped.push(btn);
+
+      if (memFlipped.length === 2) {
+        memMoves++;
+        document.getElementById('mem-moves').textContent = `Hamle: ${memMoves}`;
+        const [a, b] = memFlipped;
+        if (a.dataset.pid === b.dataset.pid) {
+          a.classList.add('matched'); b.classList.add('matched');
+          memMatches++;
+          memFlipped = [];
+          document.getElementById('mem-matches').textContent = `Eşleşme: ${memMatches}/6`;
+          playSfx('correct');
+          if (memMatches === 6) {
+            state.xp += 30; state.gamesWon++;
+            showToast('Tüm kartları eşleştirdin! +30 XP 🎉', 'emerald');
+            speakText('Harikasın Defne Elif! Tüm kartları eşleştirdin.');
+            if (window.confetti) confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
+            checkBadges();
+          }
+        } else {
+          memLock = true;
+          setTimeout(() => {
+            a.classList.remove('flipped'); b.classList.remove('flipped');
+            const bi = getMemBackIcon(); a.textContent = bi; b.textContent = bi;
+            memFlipped = []; memLock = false;
+          }, 700);
+        }
+      }
+    }
+
+    // ==============================
+    // MINI GAME 2: BALLOON POP MATH
+    // ==============================
+    let balScore = 0, balLives = 3, balTarget = 0, balInterval = null, balActive = false;
+
+    function stopBalloonGame() {
+      balActive = false;
+      if (balInterval) { clearInterval(balInterval); balInterval = null; }
+    }
+
+    function startBalloonGame() {
+      stopBalloonGame();
+      balActive = true; balScore = 0; balLives = 3;
+      document.getElementById('bal-score').textContent = 'Skor: 0';
+      document.getElementById('bal-lives').textContent = '❤️❤️❤️';
+      nextBalloonRound();
+    }
+
+    function nextBalloonRound() {
+      if (!balActive) return;
+      const arena = document.getElementById('balloon-arena');
+      arena.innerHTML = '';
+      const a = Math.floor(Math.random() * 12) + 2;
+      const b = Math.floor(Math.random() * 10) + 2;
+      const isMul = Math.random() < 0.4;
+      balTarget = isMul ? a * b : a + b;
+      document.getElementById('bal-question').textContent = isMul ? `${a} × ${b} = ?` : `${a} + ${b} = ?`;
+
+      const vals = new Set([balTarget]);
+      while (vals.size < 4) {
+        const d = (Math.floor(Math.random() * 7) + 1) * (Math.random() < 0.5 ? 1 : -1);
+        if (balTarget + d > 0) vals.add(balTarget + d);
+      }
+      const colors = ['bg-gradient-to-b from-pink-400 to-rose-500', 'bg-gradient-to-b from-violet-400 to-purple-600', 'bg-gradient-to-b from-sky-400 to-indigo-500', 'bg-gradient-to-b from-amber-300 to-orange-500'];
+      const arr = shuffle([...vals]);
+      const balloons = [];
+
+      arr.forEach((v, i) => {
+        const el = document.createElement('button');
+        el.className = `balloon ${colors[i % colors.length]}`;
+        el.textContent = v;
+        const leftPct = 10 + i * 21;
+        el.style.left = `${leftPct}%`;
+        el.style.bottom = `${-80 - i * 18}px`;
+        el.addEventListener('click', () => {
+          if (!balActive) return;
+          if (v === balTarget) {
+            balScore++; state.xp += 5;
+            document.getElementById('bal-score').textContent = `Skor: ${balScore}`;
+            playSfx('correct');
+            if (balScore === 5) { state.gamesWon++; checkBadges(); }
+            if (window.confetti) confetti({ particleCount: 30, spread: 50, origin: { y: 0.5 } });
+            clearInterval(balInterval);
+            nextBalloonRound();
+          } else {
+            balLives--;
+            playSfx('wrong');
+            document.getElementById('bal-lives').textContent = '❤️'.repeat(Math.max(0, balLives));
+            el.remove();
+            if (balLives <= 0) endBalloonGame();
+          }
+          updateHeaderStats();
+        });
+        arena.appendChild(el);
+        balloons.push({ el, y: -80 - i * 18, speed: 1.0 + Math.random() * 0.45 });
+      });
+
+      balInterval = setInterval(() => {
+        if (!balActive) { clearInterval(balInterval); return; }
+        let anyAlive = false;
+        const maxH = arena.clientHeight + 90;
+        balloons.forEach(b => {
+          if (!b.el.parentElement) return;
+          b.y += b.speed;
+          b.el.style.bottom = `${b.y}px`;
+          if (b.y > maxH) {
+            if (Number(b.el.textContent) === balTarget) {
+              balLives--;
+              document.getElementById('bal-lives').textContent = '❤️'.repeat(Math.max(0, balLives));
+              if (balLives <= 0) { endBalloonGame(); return; }
+              clearInterval(balInterval);
+              nextBalloonRound();
+            }
+            b.el.remove();
+          } else anyAlive = true;
+        });
+        if (!anyAlive && balActive) { clearInterval(balInterval); nextBalloonRound(); }
+      }, 30);
+    }
+
+    function endBalloonGame() {
+      stopBalloonGame();
+      const arena = document.getElementById('balloon-arena');
+      document.getElementById('bal-question').textContent = `Oyun Bitti! Skor: ${balScore}`;
+      arena.innerHTML = `
+        <div class="text-center space-y-3 p-4">
+          <div class="text-5xl">🎈</div>
+          <div class="text-xl font-black text-slate-800">Harika Oynadın Defne Elif!</div>
+          <p class="text-sm text-slate-600">Toplam <strong>${balScore}</strong> doğru balon patlattın!</p>
+          <button id="btn-bal-retry" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-pink-500 to-violet-600 text-white font-black shadow-md btn-bounce">Tekrar Oyna</button>
+        </div>
+      `;
+      document.getElementById('btn-bal-retry').addEventListener('click', startBalloonGame);
+    }
+
+    // ==============================
+    // EVENT BINDINGS
+    // ==============================
+    document.getElementById('btn-home').addEventListener('click', () => showView('home'));
+    document.getElementById('btn-back-home').addEventListener('click', () => showView('home'));
+    document.getElementById('btn-result-home').addEventListener('click', () => showView('home'));
+    document.getElementById('btn-mem-back').addEventListener('click', () => showView('home'));
+    document.getElementById('btn-bal-back').addEventListener('click', () => showView('home'));
+    document.getElementById('btn-hero-games').addEventListener('click', () => {
+      document.getElementById('btn-open-memory').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    document.getElementById('btn-hero-piano').addEventListener('click', () => openSubject('piyano'));
+
+    document.getElementById('btn-open-memory').addEventListener('click', () => { showView('memory'); startMemoryGame(); });
+    document.getElementById('btn-mem-restart').addEventListener('click', startMemoryGame);
+    document.querySelectorAll('.mdeck-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        memDeckKey = btn.dataset.mdeck;
+        document.querySelectorAll('.mdeck-btn').forEach(b => {
+          b.className = b.dataset.mdeck === memDeckKey ? 'mdeck-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-pink-500 text-white' : 'mdeck-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-pink-50 text-pink-700';
+        });
+        startMemoryGame();
+      });
+    });
+
+    document.getElementById('btn-open-balloon').addEventListener('click', () => {
+      showView('balloon');
+      document.getElementById('balloon-arena').innerHTML = `<button id="btn-bal-start" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-pink-500 to-violet-600 text-white font-black text-lg shadow-xl btn-bounce">🎮 Oyunu Başlat!</button>`;
+      document.getElementById('btn-bal-start').addEventListener('click', startBalloonGame);
+    });
+    document.getElementById('btn-bal-start').addEventListener('click', startBalloonGame);
+
+    document.getElementById('btn-quit-quiz').addEventListener('click', () => switchSubjectTab('quiz'));
+    document.getElementById('btn-go-quiz-from-lesson').addEventListener('click', () => switchSubjectTab('quiz'));
+    document.getElementById('btn-start-quiz').addEventListener('click', startQuiz);
+    document.getElementById('btn-retry-quiz').addEventListener('click', startQuiz);
+    document.getElementById('btn-speak-question').addEventListener('click', () => readCurrentQuestion(true));
+    document.getElementById('btn-next-question').addEventListener('click', () => {
+      if (quizIdx < quizQuestions.length - 1) { quizIdx++; renderQuizQuestion(); }
+      else showQuizResult();
+    });
+
+    document.getElementById('btn-voice').addEventListener('click', () => {
+      state.voiceOn = !state.voiceOn;
+      saveState(); updateHeaderStats();
+      if (state.voiceOn) speakText('Sesli rehber açıldı! Artık soruları ve açıklamaları senin için sesli okuyacağım.', true);
+      else { stopSpeech(); showToast('Sesli rehber kapatıldı', 'pink'); }
+    });
+
+    document.getElementById('btn-sound').addEventListener('click', () => {
+      state.soundOn = !state.soundOn;
+      saveState(); updateHeaderStats();
+      showToast(state.soundOn ? 'Sesler açıldı' : 'Sesler kapatıldı', 'pink');
+    });
+
+    document.querySelectorAll('.grade-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.grade = Number(btn.dataset.grade);
+        saveState(); renderHome();
+      });
+    });
+
+    document.querySelectorAll('.subject-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchSubjectTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll('.mode-option').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.quizMode = btn.dataset.mode;
+        document.querySelectorAll('.mode-option').forEach(b => {
+          b.className = b.dataset.mode === state.quizMode
+            ? 'mode-option text-left p-5 rounded-2xl border-2 border-pink-500 bg-pink-50/70 transition-all btn-bounce'
+            : 'mode-option text-left p-5 rounded-2xl border-2 border-slate-200 hover:border-amber-400 bg-white transition-all btn-bounce';
+        });
+        document.getElementById('timer-duration-box').classList.toggle('hidden', state.quizMode !== 'timed');
+      });
+    });
+
+    document.querySelectorAll('.qcount-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.quizCount = Number(btn.dataset.qcount);
+        document.querySelectorAll('.qcount-btn').forEach(b => {
+          b.className = Number(b.dataset.qcount) === state.quizCount
+            ? 'qcount-btn flex-1 py-2 rounded-xl text-sm font-extrabold bg-violet-600 text-white shadow-sm'
+            : 'qcount-btn flex-1 py-2 rounded-xl text-sm font-extrabold bg-white border border-violet-300 text-violet-700 hover:bg-violet-100';
+        });
+      });
+    });
+
+    document.querySelectorAll('.sec-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.quizSec = Number(btn.dataset.sec);
+        document.querySelectorAll('.sec-btn').forEach(b => {
+          b.className = Number(b.dataset.sec) === state.quizSec
+            ? 'sec-btn flex-1 py-2 rounded-xl text-sm font-extrabold bg-amber-500 text-white shadow-sm'
+            : 'sec-btn flex-1 py-2 rounded-xl text-sm font-extrabold bg-white border border-amber-300 text-amber-800 hover:bg-amber-100';
+        });
+      });
+    });
+
+    document.querySelectorAll('.piano-mode-btn').forEach(btn => btn.addEventListener('click', () => setPianoMode(btn.dataset.pmode)));
+    document.querySelectorAll('.song-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentSongKey = btn.dataset.song; songIdx = 0;
+        document.querySelectorAll('.song-btn').forEach(b => {
+          b.className = b.dataset.song === currentSongKey ? 'song-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-500 text-white' : 'song-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white border border-amber-300 text-amber-800 hover:bg-amber-100';
+        });
+        highlightSongKey();
+      });
+    });
+    document.getElementById('toggle-note-labels').addEventListener('change', buildPiano);
+    document.getElementById('btn-play-ear-note').addEventListener('click', () => {
+      if (!earTargetNote) {
+        const w = PIANO_NOTES.map(n => n.id);
+        earTargetNote = w[Math.floor(Math.random() * w.length)];
+      }
+      const n = findNote(earTargetNote);
+      if (n) { playTone(n.freq, 0.85, 'triangle', 0.3); document.getElementById('ear-prompt').textContent = 'Dinledin! Şimdi piyanoda doğru tuşa bas...'; }
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (document.getElementById('piano-studio').classList.contains('hidden') || e.repeat) return;
+      const key = e.key.toLowerCase();
+      for (const n of PIANO_NOTES) {
+        if (n.kbd === key) { triggerPianoNote(n.id); return; }
+        if (n.black && n.black.kbd === key) { triggerPianoNote(n.black.id); return; }
+      }
+    });
+
+    // Modals
+    document.getElementById('btn-badges').addEventListener('click', () => {
+      document.getElementById('badges-grid').innerHTML = BADGES.map(b => {
+        const unlocked = state.badges.includes(b.id);
+        return `<div class="p-3 rounded-2xl border text-center space-y-1 ${unlocked ? 'bg-emerald-50 border-emerald-200' : 'bg-pink-50/40 border-pink-100 opacity-55 grayscale'}">
+          <div class="text-3xl">${b.icon}</div>
+          <div class="text-xs font-black text-slate-800">${b.name}</div>
+          <div class="text-[11px] text-slate-500">${b.desc}</div>
+        </div>`;
+      }).join('');
+      document.getElementById('modal-badges').classList.remove('hidden');
+    });
+    document.getElementById('btn-close-badges').addEventListener('click', () => document.getElementById('modal-badges').classList.add('hidden'));
+    document.getElementById('btn-curriculum-info').addEventListener('click', () => document.getElementById('modal-curriculum').classList.remove('hidden'));
+    document.getElementById('btn-close-curriculum').addEventListener('click', () => document.getElementById('modal-curriculum').classList.add('hidden'));
+
+    
+    // ==============================
+    // THEME (GIRL / BOY)
+    // ==============================
+    function applyTheme(theme) {
+      state.theme = theme;
+      const isBoy = theme === 'boy';
+      document.body.classList.toggle('theme-boy', isBoy);
+      const sw = document.getElementById('theme-switch-emoji');
+      if (sw) sw.textContent = isBoy ? '🌸' : '🚀';
+      const hf = document.getElementById('hero-float-emoji');
+      if (hf) hf.textContent = isBoy ? '🚀' : '🦋';
+      const hte = document.getElementById('hero-title-emoji');
+      if (hte) hte.textContent = isBoy ? '🚀' : '🌸';
+      const bs = document.getElementById('brand-subtitle');
+      if (bs) bs.textContent = isBoy ? 'Macera ve Öğrenme Dünyası' : "Defne Elif'in Öğrenme Dünyası";
+      const hn = document.getElementById('hero-name-span');
+      if (hn) hn.textContent = isBoy ? 'Kaşif!' : 'Defne Elif!';
+      saveState();
+      renderHome();
+    }
+
+    document.getElementById('pick-theme-girl').addEventListener('click', () => {
+      applyTheme('girl');
+      document.getElementById('theme-gate').classList.add('hidden');
+      showToast('Kız teması seçildi 🌸', 'pink');
+    });
+
+    document.getElementById('pick-theme-boy').addEventListener('click', () => {
+      applyTheme('boy');
+      document.getElementById('theme-gate').classList.add('hidden');
+      showToast('Erkek teması seçildi 🚀', 'emerald');
+    });
+
+    document.getElementById('btn-switch-theme').addEventListener('click', () => {
+      document.getElementById('theme-gate').classList.remove('hidden');
+    });
+
+    // Init
+    if (state.theme) applyTheme(state.theme);
+    updateHeaderStats();
+    renderHome();
+  </script>
+</body>
+</html>
