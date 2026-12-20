@@ -251,6 +251,9 @@
   <div id="theme-gate" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gradient-to-br from-pink-100 via-violet-100 to-sky-100">
     <div class="bg-white/95 backdrop-blur-md rounded-[2.25rem] shadow-2xl border border-white/80 max-w-2xl w-full p-6 sm:p-10 text-center space-y-6 animate-slide-in">
       <div class="space-y-2">
+        <div class="inline-flex items-center gap-2 bg-gradient-to-r from-pink-100 via-fuchsia-100 to-violet-100 border border-pink-200 px-4 py-1.5 rounded-full text-xs sm:text-sm font-black text-pink-700 shadow-sm">
+          <span>💖</span><span>Defne Elif BAL için sevgiyle hazırlanmıştır</span><span>✨</span>
+        </div>
         <div class="text-4xl sm:text-5xl animate-float">🎓✨</div>
         <h1 class="font-display font-black text-2xl sm:text-4xl text-slate-800 tracking-tight">DersKaşifi'ne Hoş Geldin!</h1>
         <p class="text-sm sm:text-base text-slate-600">Devam etmeden önce senin için en sevdiğin temayı seçelim:</p>
@@ -1337,6 +1340,922 @@
     ];
 
     // ==============================
+    const DETAILED_LESSONS = {
+  "matematik": {
+    "5": [
+      {
+        "title": "Doğal Sayılar, Bölükler ve Basamak Değeri",
+        "body": "Büyük doğal sayıları kolay okuyup yazmak için sağdan sola üçerli gruplara ayırırız; bu gruplara bölük denir. En sağdaki grup birler bölüğü (birler, onlar, yüzler), ortadaki grup binler bölüğü (binler, on binler, yüz binler), en soldaki grup ise milyonlar bölüğüdür.",
+        "points": [
+          "Önce soldaki milyonlar bölüğünü okuyup sonuna 'milyon' ekleriz.",
+          "Sonra binler bölüğünü okuyup sonuna 'bin' ekleriz (hepsi sıfırsa 'bin' denmez).",
+          "En son birler bölüğünü okuyup bitiririz.",
+          "Bir rakamın basamak değeri, o rakamın bulunduğu basamağın değeriyle çarpımına eşittir."
+        ],
+        "examples": [
+          "45 208 019 sayısı: 45 milyon + 208 bin + 19 olarak okunur.",
+          "7 000 304 sayısında binler bölüğü '000' olduğu için '7 milyon 304' diye okunur."
+        ],
+        "warning": "Sayı değeri ile basamak değerini karıştırma! 582 sayısında 8'in sayı değeri 8, basamak değeri 80'dir.",
+        "tip": "Üçerli ayırmayı her zaman SAĞDAN sola doğru yap!"
+      },
+      {
+        "title": "Doğal Sayılarla Dört İşlem ve Zihinden İşlem",
+        "body": "Toplama ve çıkarmada aynı basamaklar alt alta getirilir. Çarpmada kısa yollar (10, 100, 1000 ile çarparken sıfır ekleme) ve bölmede kalan kontrolü (Kalan < Bölen) çok önemlidir.",
+        "points": [
+          "Çarpmada 10 ile çarparken 1 sıfır, 100 ile çarparken 2 sıfır ekleriz.",
+          "Bölme kontrolü: Bölünen = (Bölen × Bölüm) + Kalan.",
+          "Bir doğal sayıyı 9 ile zihinden çarpmak için 10 ile çarpıp kendisini çıkarabilirsin.",
+          "Parantezli işlemlerde önce parantezin içi yapılır."
+        ],
+        "examples": [
+          "24 × 9 = (24 × 10) - 24 = 240 - 24 = 216.",
+          "47 ÷ 5 işleminde bölüm 9, kalan 2'dir. Kontrol: (5 × 9) + 2 = 47."
+        ],
+        "warning": "Bölme işleminde kalan hiçbir zaman bölenden büyük veya bölene eşit olamaz!",
+        "tip": "Problem çözerken önce 'Verilenler', sonra 'İstenen', en son 'İşlem Planı' adımlarını yaz."
+      },
+      {
+        "title": "Kesirler, Birim Kesirler ve Denk Kesirler",
+        "body": "Bir bütünün eş parçalarına bölünmesiyle kesirler oluşur. Üstteki sayı (pay) kaç parça alındığını, alttaki sayı (payda) bütünün kaç eş parçaya bölündüğünü gösterir. Payı 1 olan kesirlere birim kesir denir.",
+        "points": [
+          "Paydaları eşit kesirlerde payı büyük olan daha büyüktür (5/8 > 3/8).",
+          "Payları eşit kesirlerde paydası küçük olan daha büyüktür (1/3 > 1/6).",
+          "Genişletme: Pay ve paydayı aynı sayıyla çarpmaktır (2/3 → 4/6).",
+          "Sadeleştirme: Pay ve paydayı aynı sayıyla bölmektir (6/9 → 2/3)."
+        ],
+        "examples": [
+          "18 cevizi 3'te 2'sini bulmak için: 18 ÷ 3 = 6, sonra 6 × 2 = 12 ceviz.",
+          "2/5 kesrini 4 ile genişletirsek: (2×4)/(5×4) = 8/20 elde edilir."
+        ],
+        "warning": "Kesirleri toplarken veya çıkarırken paydaları ASLA toplama; paydalar eşit olunca sadece paylar işleme girer.",
+        "tip": "Tam sayılı kesri bileşik kesre çevirirken: (Tam × Payda) + Pay."
+      },
+      {
+        "title": "Ondalık Gösterim ve Yüzdeler",
+        "body": "Paydası 10, 100 veya 1000 olan kesirler virgül kullanılarak ondalık biçimde yazılabilir. Paydası 100 olan kesirler ise yüzde sembolü (%) ile gösterilir.",
+        "points": [
+          "Virgülden sonra 1 basamak 'onda', 2 basamak 'yüzde', 3 basamak 'binde' okunur.",
+          "Ondalık sayılarla toplama-çıkarma yaparken virgüller alt alta yazılır.",
+          "Eksik basamakların sağına sıfır eklemek sayının değerini değiştirmez (0,5 = 0,50)."
+        ],
+        "examples": [
+          "3/4 kesrini 25 ile genişletelim: 75/100 = 0,75 = %75.",
+          "4,5 + 2,35 = 4,50 + 2,35 = 6,85."
+        ],
+        "warning": "0,7 sayısı 0,25'ten BÜYÜKTÜR! Çünkü 0,7 = 0,70 ve 70 > 25.",
+        "tip": "1/2 = %50 • 1/4 = %25 • 3/4 = %75 ezberde dursun!"
+      },
+      {
+        "title": "Temel Geometrik Kavramlar, Açılar ve Çevre",
+        "body": "Nokta, doğru, doğru parçası ve ışın geometrinin yapı taşlarıdır. Üçgenin iç açıları toplamı 180°, dörtgenin iç açıları toplamı 360°'dir. Çevre ise şeklin tüm kenar uzunluklarının toplamıdır.",
+        "points": [
+          "Dar açı: 0° ile 90° arası • Dik açı: 90° • Geniş açı: 90° ile 180° arası.",
+          "Karenin çevresi = 4 × bir kenar.",
+          "Dikdörtgenin çevresi = 2 × (kısa kenar + uzun kenar)."
+        ],
+        "examples": [
+          "İki açısı 50° ve 65° olan üçgenin 3. açısı: 180° - (50° + 65°) = 65°.",
+          "Kenarları 7 cm ve 12 cm olan dikdörtgenin çevresi: 2 × (7 + 12) = 38 cm."
+        ],
+        "warning": "Çevre ile alanı karıştırma! Çevre dış sınırın uzunluğu (cm), alan iç bölgenin büyüklüğüdür (cm²).",
+        "tip": "Bir şeklin tüm kenarlarını yürüyerek dolaştığını düşün → Çevre!"
+      }
+    ],
+    "6": [
+      {
+        "title": "Üslü İfadeler ve İşlem Önceliği",
+        "body": "Aynı sayının kendisiyle tekrarlı çarpımına üslü ifade denir. İşlem önceliğinde sırayı takip etmek yanlış sonuçları tamamen önler.",
+        "points": [
+          "Taban çarpılan sayı, üs ise kaç kez çarpıldığını gösterir.",
+          "Her sayının 1. kuvveti kendisine eşittir (7¹ = 7). Sıfır hariç her sayının 0. kuvveti 1'dir (9⁰ = 1).",
+          "İşlem önceliği: 1) Üslü ifadeler → 2) Parantez içi → 3) Çarpma ve Bölme (soldan sağa) → 4) Toplama ve Çıkarma."
+        ],
+        "examples": [
+          "2⁴ = 2 × 2 × 2 × 2 = 16.",
+          "5 + 3 × (4² - 10) = 5 + 3 × (16 - 10) = 5 + 3 × 6 = 5 + 18 = 23."
+        ],
+        "warning": "2³ işlemini 2 × 3 = 6 diye yapma! Doğrusu 2 × 2 × 2 = 8'dir.",
+        "tip": "Sırayı hatırla: Üs → Parantez → Çarp/Böl → Topla/Çıkar."
+      },
+      {
+        "title": "Çarpanlar, Katlar ve Asal Sayılar",
+        "body": "Sadece 1'e ve kendisine bölünebilen 1'den büyük doğal sayılara asal sayı denir. Bir sayının çarpanları aynı zamanda o sayıyı kalansız bölen sayılardır.",
+        "points": [
+          "İlk asal sayılar: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29...",
+          "2 sayısı hem en küçük hem de TEK çift asal sayıdır.",
+          "1 sayısı asal sayı DEĞİLDİR.",
+          "Bölünebilme: 2 (çift), 3 (rakamlar toplamı 3'ün katı), 5 (sonu 0 veya 5), 10 (sonu 0)."
+        ],
+        "examples": [
+          "12'nin çarpanları: 1, 2, 3, 4, 6, 12 (6 tanedir).",
+          "345 sayısı 3'e bölünür mü? 3+4+5 = 12 (3'ün katı) → EVET."
+        ],
+        "warning": "Tek sayıların hepsi asal değildir! Örneğin 9, 15, 21, 25 tek ama asal değildir.",
+        "tip": "Asal çarpan algoritmasında sağ tarafa sadece asal sayılar yazılır."
+      },
+      {
+        "title": "Oran, Orantı ve Alan Ölçme",
+        "body": "İki çokluğun bölünerek karşılaştırılmasına oran denir. Paralelkenar ve üçgen alan formülleri dikdörtgen alanından türetilir.",
+        "points": [
+          "Oran birimli (km/saat) veya birimsiz (kız/erkek) olabilir.",
+          "Üçgenin alanı = (Taban × Yükseklik) ÷ 2.",
+          "Paralelkenarın alanı = Taban × Yükseklik."
+        ],
+        "examples": [
+          "Sınıfta 12 kız, 18 erkek varsa kızların sınıfa oranı: 12/30 = 2/5.",
+          "Tabanı 10 cm, yüksekliği 6 cm olan üçgenin alanı: (10 × 6) ÷ 2 = 30 cm²."
+        ],
+        "warning": "Üçgenin alanında 2'ye bölmeyi ASLA unutma!",
+        "tip": "Aynı tabanlı üçgenin alanı, aynı taban ve yükseklikteki paralelkenarın yarısıdır."
+      }
+    ],
+    "7": [
+      {
+        "title": "Tam Sayılarla İşlemler",
+        "body": "Pozitif (+), negatif (-) sayılar ve 0 tam sayıları oluşturur. Sıfır ne pozitif ne negatiftir. Sayı doğrusunda sağa gidildikçe sayılar büyür, sola gidildikçe küçülür.",
+        "points": [
+          "Toplama: Aynı işaretliler toplanır ve ortak işaret konur. Zıt işaretlilerde fark alınıp mutlak değeri büyüğün işareti yazılır.",
+          "Çıkarma: Çıkarma işlemini toplamaya çevirip çıkanın işaretini ters yap.",
+          "Çarpma/Bölme: Aynı işaretlilerin sonucu (+), zıt işaretlilerin sonucu (-)."
+        ],
+        "examples": [
+          "(-8) + (+13) = +5.",
+          "(-6) × (-4) = +24  •  (-18) ÷ (+3) = -6."
+        ],
+        "warning": "Negatif sayılarda sıfırdan uzaklaştıkça sayı KÜÇÜLÜR: -10 < -2.",
+        "tip": "Dost (+), Düşman (-): Düşmanımın düşmanı dostumdur → (-) × (-) = (+)."
+      },
+      {
+        "title": "Rasyonel Sayılar ve Cebirsel İfadeler",
+        "body": "a/b biçiminde (b ≠ 0) yazılabilen tüm sayılar rasyonel sayıdır. Cebirsel ifadelerde bilinmeyenleri harflerle (x, y, a) temsil ederiz.",
+        "points": [
+          "Benzer terimler (değişkeni ve üssü aynı olanlar) toplanıp çıkarılabilir.",
+          "Dağılma özelliği: 3(2x - 4) = 6x - 12.",
+          "Denklem çözerken karşıya geçen terimin işareti tersine döner."
+        ],
+        "examples": [
+          "5x + 3 - 2x + 7 = 3x + 10.",
+          "4x - 5 = 19 → 4x = 24 → x = 6."
+        ],
+        "warning": "3x + 2 ifadesi 5x YAPMAZ! Sayı ile x'li terim toplanmaz.",
+        "tip": "Denklem sonucunu mutlaka yerine koyup sağlama yap."
+      },
+      {
+        "title": "Yüzdeler, Kâr-Zarar ve Çokgenler",
+        "body": "Günlük hayatta indirim, KDV, zam ve faiz hesaplarında yüzdeler kullanılır. Düzgün çokgenlerin tüm kenar ve iç açıları eşittir.",
+        "points": [
+          "%10 bulmak için 10'a böl, %25 için 4'e böl, %50 için 2'ye böl.",
+          "n kenarlı çokgenin iç açıları toplamı = (n - 2) × 180°.",
+          "Tüm konveks çokgenlerin dış açıları toplamı = 360°."
+        ],
+        "examples": [
+          "240 TL'lik ürüne %20 zam: 240 × 20/100 = 48 TL zam → Yeni fiyat 288 TL.",
+          "Düzgün altıgenin bir dış açısı: 360° ÷ 6 = 60°."
+        ],
+        "warning": "Önce %20 zam yapıp sonra %20 indirim yapınca başlangıç fiyatına DÖNÜLMEZ (daha düşük olur).",
+        "tip": "Düzgün çokgenlerde önce dış açıyı (360/n) bul, 180'den çıkarıp iç açıyı bul!"
+      }
+    ],
+    "8": [
+      {
+        "title": "Çarpanlar, Katlar, EBOB ve EKOK",
+        "body": "LGS'nin ilk ve en önemli konularındandır. İki sayıyı bölen en büyük sayı EBOB, iki sayının en küçük ortak katı EKOK'tur.",
+        "points": [
+          "Aralarında asal sayıların EBOB'u 1, EKOK'u çarpımlarına eşittir.",
+          "Her iki sayı için: EBOB(a,b) × EKOK(a,b) = a × b.",
+          "Bütünden parçaya (kesme, bölme, poşetleme, ağaç dikme) → EBOB.",
+          "Parçadan bütüne (birlikte zil çalması, nöbet, küplerden büyük küp) → EKOK."
+        ],
+        "examples": [
+          "EBOB(12, 18) = 6, EKOK(12, 18) = 36. Kontrol: 6 × 36 = 216 ve 12 × 18 = 216.",
+          "15 dk ve 20 dk'da bir çalan ziller EKOK(15,20)=60 dk sonra tekrar birlikte çalar."
+        ],
+        "warning": "Aralarında asal olması için sayıların asal olması gerekmez! 8 ve 15 asal değildir ama aralarında asaldır.",
+        "tip": "LGS soru kökünde 'en az' kelimesini görünce sorunun EKOK mu EBOB mu olduğuna dikkatlice bak!"
+      },
+      {
+        "title": "Üslü İfadeler ve Bilimsel Gösterim",
+        "body": "Çok büyük ve çok küçük sayıları 10'un kuvvetleriyle ifade ederiz. Bilimsel gösterim a × 10ⁿ biçimindedir ve 1 ≤ |a| < 10 şartını sağlar.",
+        "points": [
+          "Çarpma (aynı taban): Üsler toplanır → aᵐ × aⁿ = aᵐ⁺ⁿ.",
+          "Bölme (aynı taban): Payın üssünden paydanın üssü çıkarılır → aᵐ ÷ aⁿ = aᵐ⁻ⁿ.",
+          "Üssün üssü: Üsler çarpılır → (aᵐ)ⁿ = aᵐ˙ⁿ.",
+          "Negatif üs sayıyı negatif YAPMAZ, sadece çarpmaya göre tersini alır (2⁻³ = 1/8)."
+        ],
+        "examples": [
+          "340 000 = 3,4 × 10⁵ (bilimsel gösterim).",
+          "0,00072 = 7,2 × 10⁻⁴."
+        ],
+        "warning": "(-3)² = +9 iken -3² = -9'dur! Parantez yeri çok kritik.",
+        "tip": "Virgül sola kayarsa üs artar, sağa kayarsa üs azalır (SoLA-ArT)."
+      },
+      {
+        "title": "Kareköklü İfadeler ve Olasılık",
+        "body": "Tam kare sayılar kök dışına tam çıkar. Tam kare olmayan sayıların hangi iki doğal sayı arasında olduğu tahmin edilir. Olasılık 0 (imkânsız) ile 1 (kesin) arasındadır.",
+        "points": [
+          "√(a²·b) = a√b biçiminde kök dışına çıkarılır.",
+          "Toplama/çıkarma için kök içleri aynı olmalıdır (3√2 + 5√2 = 8√2).",
+          "Çarpma/bölmede katsayılar kendi arasında, kök içleri kendi arasında işleme girer.",
+          "Olasılık = İstenen durum sayısı ÷ Tüm olası durum sayısı."
+        ],
+        "examples": [
+          "√72 = √(36 × 2) = 6√2.",
+          "√50 sayısı √49 (7) ile √64 (8) arasındadır ve 7'ye çok yakındır."
+        ],
+        "warning": "√(9 + 16) işlemi √9 + √16 = 7 ETMEZ! Doğrusu √25 = 5'tir.",
+        "tip": "1'den 20'ye kadar tam kare sayıları bilmek LGS'de büyük hız kazandırır!"
+      }
+    ]
+  },
+  "turkce": {
+    "5": [
+      {
+        "title": "Sözcükte Anlam: Gerçek, Mecaz ve Terim",
+        "body": "Bir sözcüğün cümlede kazandığı anlam çok önemlidir. Sözcük tek başına değil, içinde geçtiği cümleye göre değerlendirilir.",
+        "points": [
+          "Gerçek Anlam: Sözcüğün akla gelen ilk, temel anlamıdır (Soğuk su içti).",
+          "Mecaz Anlam: Gerçek anlamdan tamamen uzaklaşmış, yeni anlamdır (Bize soğuk davrandı).",
+          "Terim Anlam: Bilim, sanat, spor veya meslek dalına özgü anlamdır (Üçgen, nota, ofsayt, kök).",
+          "Eş Anlam: Yazılışı farklı, anlamı aynı (okul-mektep, cevap-yanıt). Zıt Anlam: Karşıt anlamlı (geniş-dar)."
+        ],
+        "examples": [
+          "'Boş bardak' (gerçek) • 'Boş sözler dinledim' (mecaz).",
+          "'Edebiyatımızda hece ölçüsü kullanılır.' ('ölçü' terim anlamlıdır)."
+        ],
+        "warning": "Bir kelimenin olumsuzu onun zıt anlamlısı değildir! 'gelmek' kelimesinin zıttı 'gelmemek' değil 'gitmek'tir.",
+        "tip": "Sözcüğün anlamını bulurken daima tüm cümleyi oku."
+      },
+      {
+        "title": "Yazım Kuralları ve Noktalama İşaretleri",
+        "body": "Doğru yazım ve noktalama, düşüncelerimizin net anlaşılmasını sağlar. 'de/da' ve 'ki' yazımı sınavlarda en sık sorulan kurallardır.",
+        "points": [
+          "Bağlaç olan 'de/da' cümleden çıkarıldığında anlam bozulmaz ve her zaman AYRI yazılır.",
+          "Bulunma eki olan '-de/-da' çıkarılınca anlam bozulur ve BİTİŞİK yazılır.",
+          "Soru eki 'mi' (mı/mu/mü) daima AYRI yazılır: 'Geldin mi?'",
+          "Özel isimlere gelen çekim ekleri kesme işaretiyle (') ayrılır: Ankara'ya, Defne'nin."
+        ],
+        "examples": [
+          "Evde kimse yok. ('Ev kimse yok' bozulur → bitişik).",
+          "Sen de bizimle gel. ('Sen bizimle gel' anlamlı → ayrı)."
+        ],
+        "warning": "Kesme işareti yapım eklerinden sonra KULLANILMAZ: 'Türkçe', 'Ankaralı' bitişiktir.",
+        "tip": "'mi' soru ekinden sonra gelen ekler 'mi'ye bitişik yazılır: 'Geliyor musun?'"
+      },
+      {
+        "title": "Paragrafta Ana Fikir ve Yardımcı Düşünce",
+        "body": "Paragraf sorularında yazarın bize asıl vermek istediği mesaj 'ana fikir'dir. Ana fikri destekleyen diğer yargılar 'yardımcı düşünce'dir.",
+        "points": [
+          "Konu = 'Yazar neyden söz ediyor?' sorusunun cevabıdır (1-3 kelime).",
+          "Ana fikir = 'Yazar bu yazıyı niçin yazmış, bize ne öğütlüyor?' (tam bir yargı cümlesi).",
+          "Başlık = Konuyu en kısa ve ilgi çekici biçimde özetleyen söz öbeğidir."
+        ],
+        "examples": [
+          "Metinde düzenli kitap okumanın kelime dağarcığını büyüttüğü anlatılıyorsa; Konu: Kitap okuma. Ana fikir: Düzenli kitap okumak dilimizi zenginleştirir."
+        ],
+        "warning": "Paragrafta 'değinilmemiştir' sorularında kendi bilgini değil, SADECE metinde yazılanı esas al.",
+        "tip": "Önce soru kökünü oku, sonra metni oku; bu sana hız kazandırır!"
+      }
+    ],
+    "6": [
+      {
+        "title": "İsimler, Sıfatlar ve Zamirler",
+        "body": "Sözcük türlerini ayırt etmek dil bilgisinin temelidir. İsimler varlıkları adlandırır, sıfatlar isimleri niteler, zamirler ise isimlerin yerini tutar.",
+        "points": [
+          "Niteleme Sıfatı: İsme 'Nasıl?' sorulur (kırmızı elma, çalışkan öğrenci).",
+          "Belirtme Sıfatı: İşaret (bu kitap), sayı (üç kalem), belgisiz (bazı insanlar), soru (hangi ev).",
+          "Zamirler (Adıllar): Kişi (ben, sen, o, biz, siz, onlar), işaret (bu, şu, o), belgisiz (herkes, bazıları)."
+        ],
+        "examples": [
+          "'Bu kalemi bana ver.' → 'Bu' sıfat (ismin önünde), 'bana' kişi zamiri.",
+          "'Bunu masaya koy.' → 'Bunu' işaret zamiri (ismin yerine geçmiş)."
+        ],
+        "warning": "İşaret sözcüğünden sonra virgül varsa genelde zamirdir: 'O, bizim okula geldi.'",
+        "tip": "İsmin önündeyse SIFAT, ismin yerindeyse ZAMİR!"
+      },
+      {
+        "title": "Ekler: Yapım ve Çekim Ekleri",
+        "body": "Türkçe sondan eklemeli bir dildir. Yapım ekleri kelimenin anlamını değiştirerek yeni kelime türetir; çekim ekleri anlamı değiştirmez.",
+        "points": [
+          "Yapım eki örnekleri: göz → gözlük, kitap → kitapçı, sev → sevgi.",
+          "Çekim eki örnekleri: evler (çoğul), evde (hal eki), kalemim (iyelik).",
+          "Yapım eki almış sözcüğe 'türemiş sözcük' denir."
+        ],
+        "examples": [
+          "'Gözlükçü' kelimesinde kök 'göz', '-lük' ve '-çü' yapım ekleridir.",
+          "'Kitaplarımız' kelimesi sadece çekim eki aldığı için basit sözcüktür."
+        ],
+        "warning": "Önce kökü doğru bul! 'balık' kelimesinin kökü 'bal' değildir.",
+        "tip": "Kelimenin yeni haliyle kökü arasında anlam bağı olmak zorundadır."
+      }
+    ],
+    "7": [
+      {
+        "title": "Fiillerde Kip Ekleri ve Anlam Kayması",
+        "body": "Fiiller iş, oluş veya durum bildirir. Zaman ve dilek eklerine kip ekleri denir.",
+        "points": [
+          "Haber (Bildirme) Kipleri: Görülen geçmiş (-dı), duyulan geçmiş (-mış), şimdiki (-yor), gelecek (-ecek), geniş (-r/-ar).",
+          "Dilek (Tasarlama) Kipleri: Gereklilik (-malı), şart (-sa), istek (-a/-e), emir (eki yok)."
+        ],
+        "examples": [
+          "'Yarın Ankara'ya gidiyorum.' → Şimdiki zaman eki kullanılmış ama gelecek zaman kastedilmiş (anlam kayması).",
+          "'Düzenli çalışmalıyız.' → Gereklilik kipi."
+        ],
+        "warning": "Emir kipinin 1. tekil ve 1. çoğul kişi çekimi yoktur; insan kendine emir veremez.",
+        "tip": "Dilek kiplerinde ZAMAN anlamı yoktur!"
+      },
+      {
+        "title": "Zarflar (Belirteçler) ve Söz Sanatları",
+        "body": "Zarflar fiilleri, fiilimsileri veya sıfatları durum, zaman, yer-yön, miktar ve soru yönünden belirtir.",
+        "points": [
+          "Durum zarfı (Nasıl?): Hızlı koştu.",
+          "Zaman zarfı (Ne zaman?): Yarın gelecek.",
+          "Yer-yön zarfı (Nere?): İçeri gir (ek almamalıdır!).",
+          "Söz sanatları: Benzetme (gibi), Kişileştirme (insan özelliği verme), Abartma (mübalağa)."
+        ],
+        "examples": [
+          "'Ağaçlar bize el salladı.' → Kişileştirme.",
+          "'İçeriye girdi' (isimdir, ek aldı) vs 'İçeri girdi' (yer-yön zarfıdır)."
+        ],
+        "warning": "Yer-yön bildiren sözcük ek alırsa zarf olmaktan çıkıp isim olur.",
+        "tip": "Zarfı bulmak için soruyu mutlaka FİİLE sor!"
+      }
+    ],
+    "8": [
+      {
+        "title": "Fiilimsiler (Eylemsiler)",
+        "body": "Fiil kök veya gövdelerinden türeyip cümlede isim, sıfat veya zarf görevinde kullanılan sözcüklerdir. LGS'de her yıl mutlaka çıkar!",
+        "points": [
+          "İsim-fiil (Ma-yış-mak): -ma/-me, -ış/-iş/-uş/-üş, -mak/-mek.",
+          "Sıfat-fiil (An-ası-mez-ar-dik-ecek-miş): İsmi niteler; adlaşmış sıfat-fiil olabilir.",
+          "Zarf-fiil: -ken, -alı, -madan, -ınca, -ip, -arak, -dıkça, -e...-e..."
+        ],
+        "examples": [
+          "'Kitap okumak zihni geliştirir.' → okumak (isim-fiil).",
+          "'Koşan çocuk düştü.' → koşan (sıfat-fiil).",
+          "'Gülerek içeri girdi.' → gülerek (zarf-fiil)."
+        ],
+        "warning": "Kalıcı isimlere dikkat! 'Dondurma', 'çakmak', 'dolma', 'sarma' artık fiilimsi değil, kalıcı addır.",
+        "tip": "Fiilimsiler '-ma/-me' olumsuzluk ekini alabilir; kalıcı isimler alamaz!"
+      },
+      {
+        "title": "Cümlenin Ögeleri",
+        "body": "Her öge yükleme sorulan özel sorularla bulunur. Önce yüklemi doğru bulmak şarttır.",
+        "points": [
+          "Özne: Yükleme 'Kim? Ne?' sorulur.",
+          "Belirtili Nesne: 'Neyi? Kimi?' sorulur.",
+          "Belirtisiz Nesne: Özne bulunduktan sonra tekrar 'Ne?' sorulur.",
+          "Yer Tamlayıcısı (Dolaylı Tümleç): 'Nerede, nereden, nereye, kimde, kimden, kime?'",
+          "Zarf Tamlayıcısı: 'Ne zaman, nasıl, niçin, ne kadar?'"
+        ],
+        "examples": [
+          "'Defne / dün / kütüphanede / bu kitabı / bitirdi.' → Özne / Zarf T. / Yer T. / Belirtili N. / Yüklem."
+        ],
+        "warning": "Sıralamayı bozma: Yöntem → Yüklem → Özne → Nesne/Tümleçler!",
+        "tip": "Söz öbekleri (tamlamalar ve deyimler) öge bulurken ASLA bölünmez."
+      }
+    ]
+  },
+  "fen": {
+    "5": [
+      {
+        "title": "Güneş, Dünya ve Ay",
+        "body": "Güneş orta büyüklükte bir yıldızdır ve ısı-ışık kaynağımızdır. Dünya bir gezegen, Ay ise Dünya'nın tek doğal uydusudur.",
+        "points": [
+          "Büyüklük sırası: Güneş > Dünya > Ay.",
+          "Güneş, Dünya ve Ay kendi eksenleri etrafında batıdan doğuya (saat yönünün tersine) döner.",
+          "Ay'ın kendi ekseninde dönme süresi ile Dünya etrafında dolanma süresi eşittir (~27,3 gün). Bu yüzden Ay'ın hep aynı yüzünü görürüz.",
+          "Ay'ın ana evreleri: Yeni Ay → İlk Dördün → Dolunay → Son Dördün."
+        ],
+        "examples": [
+          "Modelleme: Güneş basketbol topu ise Dünya nohut, Ay mercimek tanesi kadardır."
+        ],
+        "warning": "Ay bir ışık kaynağı DEĞİLDİR! Güneş'ten aldığı ışığı yansıtır.",
+        "tip": "İki ana evre arası yaklaşık 1 hafta, tüm evrelerin tekrarı yaklaşık 29,5 gündür."
+      },
+      {
+        "title": "Kuvvetin Ölçülmesi ve Sürtünme",
+        "body": "Kuvvet duran cismi hareket ettirebilir, yönünü veya şeklini değiştirebilir. Dinamometre ile ölçülür ve birimi Newton (N)'dur.",
+        "points": [
+          "Dinamometrede esnek yay kullanılır; yayın esnekliği bozulursa yanlış ölçer.",
+          "Sürtünme kuvveti harekete zıt yönde etki eder.",
+          "Pürüzlü yüzeylerde (halı, kum, toprak) sürtünme fazla; pürüzsüz yüzeylerde (buz, cam, mermer) azdır."
+        ],
+        "examples": [
+          "Kalecilerin eldiven giymesi sürtünmeyi artırmak içindir.",
+          "Kapı menteşelerinin yağlanması sürtünmeyi azaltmak içindir."
+        ],
+        "warning": "Sürtünme her zaman kötü değildir! Sürtünme olmasaydı yürüyemez, yazı yazamaz ve arabalar duramazdı.",
+        "tip": "İnce yaylı dinamometre küçük, kalın yaylı dinamometre büyük kuvvetleri ölçer."
+      },
+      {
+        "title": "Madde ve Değişim: Hâl Değişimleri",
+        "body": "Maddeler doğada katı, sıvı ve gaz hâlde bulunur. Isı alarak veya ısı vererek bir hâlden diğerine geçerler.",
+        "points": [
+          "Isı alma: Erime (katı→sıvı), Buharlaşma (sıvı→gaz), Süblimleşme (katı→gaz).",
+          "Isı verme: Donma (sıvı→katı), Yoğuşma (gaz→sıvı), Kırağılaşma (gaz→katı).",
+          "Buharlaşma her sıcaklıkta ve sıvının yüzeyinde olur; kaynama belirli sıcaklıkta ve her yerde olur."
+        ],
+        "examples": [
+          "Soğuk içecek bardağının dışındaki su damlacıkları → Yoğuşma.",
+          "Naftalinin doğrudan gaza geçmesi → Süblimleşme."
+        ],
+        "warning": "Isı ile sıcaklık aynı şey değildir! Isı bir enerji (Joule/kalori), sıcaklık bir ölçümdür (°C).",
+        "tip": "Isı veren olaylarda ortam ısınır, ısı alan olaylarda ortam serinler."
+      }
+    ],
+    "6": [
+      {
+        "title": "Güneş Sistemi ve Tutulmalar",
+        "body": "Güneş sisteminde 8 gezegen bulunur. Güneş'e yakınlık sırasına göre ilk 4'ü karasal (iç), son 4'ü gazsal (dış) gezegendir.",
+        "points": [
+          "Sıralama: Merkür, Venüs, Dünya, Mars, Jüpiter, Satürn, Uranüs, Neptün.",
+          "En sıcak gezegen: Venüs (kalın atmosferi ve sera etkisi yüzünden).",
+          "En büyük gezegen: Jüpiter • Halkalarıyla ünlü: Satürn • Yan yatmış varil: Uranüs.",
+          "Güneş tutulması Yeni Ay evresinde, Ay tutulması Dolunay evresinde gerçekleşir."
+        ],
+        "examples": [
+          "Güneş tutulması: Güneş - Ay - Dünya dizilimi (Ay araya girer).",
+          "Ay tutulması: Güneş - Dünya - Ay dizilimi (Dünya araya girer)."
+        ],
+        "warning": "Güneş tutulmasına asla çıplak gözle bakılmaz; özel filtreli gözlük gerekir.",
+        "tip": "Kodlama: Meraklı Vedat Dün Maça Gitti, Jüpiter'de Satranç Unuttu."
+      },
+      {
+        "title": "Ses ve Özellikleri",
+        "body": "Ses maddesel ortamlarda taneciklerin titreşimiyle yayılan bir enerjidir.",
+        "points": [
+          "Ses en hızlı katılarda, sonra sıvılarda, en yavaş gazlarda yayılır.",
+          "Ses boşlukta (uzayda) yayılamaz.",
+          "Sesin sert ve pürüzsüz yüzeylerden geri dönmesine yansıma (yankı) denir.",
+          "Yalıtım için yumuşak, gözenekli ve pürüzlü malzemeler (sünger, cam yünü, halı) kullanılır."
+        ],
+        "examples": [
+          "Sinema salonlarında yankıyı önlemek için duvarlar yumuşak panellerle kaplanır."
+        ],
+        "warning": "Şimşek ışığını gök gürültüsünden önce görmemizin sebebi ışığın sesten çok daha hızlı olmasıdır.",
+        "tip": "Tanecikler birbirine ne kadar yakınsa ses o kadar hızlı iletilir!"
+      }
+    ],
+    "7": [
+      {
+        "title": "Hücre, Bölünmeler ve Organeller",
+        "body": "Canlıların canlılık özelliği gösteren en küçük yapı birimi hücredir. Hücre zarı, sitoplazma ve çekirdek olmak üzere 3 temel kısımdan oluşur.",
+        "points": [
+          "Mitokondri: Hücrenin enerji santralidir.",
+          "Ribozom: Protein sentezinden sorumludur (tüm hücrelerde bulunur).",
+          "Kloroplast: Sadece bitki hücresindedir; fotosentez yapar.",
+          "Mitoz büyüme ve onarımı sağlar (2 hücre, kromozom sayısı sabit). Mayoz üreme hücresi oluşturur (4 hücre, kromozom yarıya iner)."
+        ],
+        "examples": [
+          "Bitki hücresi köşelidir ve hücre duvarına sahiptir; hayvan hücresi yuvarlaktır."
+        ],
+        "warning": "Kromozom sayısının fazla olması canlının gelişmiş olduğunu göstermez (Eğrelti otu 500, insan 46).",
+        "tip": "Sıralama: Hücre → Doku → Organ → Sistem → Organizma."
+      },
+      {
+        "title": "Kütle, Ağırlık ve Enerji Dönüşümü",
+        "body": "Kütle değişmeyen madde miktarıdır (kg). Ağırlık ise cisme etki eden yer çekimi kuvvetidir (N).",
+        "points": [
+          "Kinetik enerji hareket enerjisidir (kütleye ve sürate bağlıdır).",
+          "Çekim potansiyel enerjisi yüksekliğe ve ağırlığa bağlıdır.",
+          "Ağırlık kutuplarda fazla, ekvatorda biraz daha azdır. Ay'da yaklaşık 6'da 1'ine iner."
+        ],
+        "examples": [
+          "Dünya'da ağırlığı 60 N olan bir cisim Ay'da 10 N gelir ama kütlesi değişmez."
+        ],
+        "warning": "Eşit kollu terazi kütleyi, dinamometre ağırlığı ölçer!",
+        "tip": "Sürtünmesiz ortamda toplam enerji (kinetik + potansiyel) korunur."
+      }
+    ],
+    "8": [
+      {
+        "title": "Mevsimler, İklim ve Hava Olayları",
+        "body": "Mevsimler Dünya'nın 23°27' eksen eğikliği ve Güneş etrafındaki dolanma hareketiyle oluşur.",
+        "points": [
+          "21 Haziran: KYK'de yaz (en uzun gündüz), GYK'de kış başlar.",
+          "21 Aralık: KYK'de kış (en uzun gece), GYK'de yaz başlar.",
+          "21 Mart ve 23 Eylül (Ekinoks): Tüm dünyada gece-gündüz eşittir (12 saat).",
+          "İklim uzun yılların ortalamasıdır (klimatoloji). Hava olayı kısa süreli ve değişkendir (meteoroloji)."
+        ],
+        "examples": [
+          "'Erzurum'da kışlar soğuk ve kar yağışlı geçer' → İklim.",
+          "'Yarın Ankara'da öğleden sonra yağmur bekleniyor' → Hava olayı."
+        ],
+        "warning": "Mevsimlerin oluşumu Dünya'nın Güneş'e yakınlığı/uzaklığıyla İLGİLİ DEĞİLDİR!",
+        "tip": "Güneş ışınları dik geldiğinde dar alanı çok ısıtır (Yaz)!"
+      },
+      {
+        "title": "DNA, Genetik Kod ve Basınç",
+        "body": "DNA çift sarmallı yönetici moleküldür. Yapı birimi nükleotid, görev birimi gendir.",
+        "points": [
+          "Büyükten küçüğe: Kromozom > DNA > Gen > Nükleotid (KediGeni).",
+          "Organik bazlar: Adenin (A) ↔ Timin (T) ve Guanin (G) ↔ Sitozin (S/C).",
+          "Katı basıncı P = Ağırlık / Yüzey alanı. Yüzey küçüldükçe basınç artar.",
+          "Sıvı basıncı derinlik ve sıvının yoğunluğu ile doğru orantılıdır."
+        ],
+        "examples": [
+          "Bir DNA zincirinde 200 Adenin varsa karşısında 200 Timin vardır.",
+          "Bıçağın bilenmesi yüzey alanını azaltıp basıncı artırır."
+        ],
+        "warning": "Sıvı basıncı kabın şekline veya sıvı miktarına BAĞLI DEĞİLDİR; sadece derinlik ve yoğunluğa bağlıdır.",
+        "tip": "DNA kendini eşlerken fermuar gibi açılır ve birbirinin aynısı 2 DNA oluşur."
+      }
+    ]
+  },
+  "sosyal": {
+    "5": [
+      {
+        "title": "Birey, Toplum, Hak ve Sorumluluklar",
+        "body": "Toplum içinde aile, okul, arkadaş grubu ve kulüpler gibi birçok grupta yer alırız. Her gruptaki rolümüze göre hak ve sorumluluklarımız değişir.",
+        "points": [
+          "Hak: Anayasa ve yasaların bize tanıdığı yetkilerdir (eğitim, sağlık, oyun, barınma).",
+          "Sorumluluk: Kendi davranışlarımızın sonuçlarını üstlenmek ve görevlerimizi yapmaktır.",
+          "Çocuk Haklarına Dair Sözleşme tüm çocukları koruma altına alır."
+        ],
+        "examples": [
+          "Okulda eğitim almak bir HAK, derslere zamanında girmek bir SORUMLULUKTUR."
+        ],
+        "warning": "Başkalarının haklarını çiğnemeden kendi haklarımızı kullanmalıyız.",
+        "tip": "Her çocuk 18 yaşına kadar Çocuk Hakları Sözleşmesi kapsamındadır."
+      },
+      {
+        "title": "Anadolu ve Mezopotamya Uygarlıkları",
+        "body": "Tarihin ilk büyük buluşları Mezopotamya ve Anadolu uygarlıklarından çıkmıştır.",
+        "points": [
+          "Sümerler: Çivi yazısını icat edip tarih çağlarını başlattılar. Ziggurat adı verilen tapınaklar yaptılar.",
+          "Lidyalılar: Parayı icat ederek takas usulünü bitirdiler; Kral Yolu'nu yaptılar.",
+          "Hititler: Pankuş meclisini kurdular, Kadeş Antlaşması'nı imzaladılar.",
+          "Frigler: Tarıma çok önem verdiler, öküz öldürmenin cezası ağırdı. Fibula (çengelli iğne) buldular."
+        ],
+        "examples": [
+          "İyonlar deniz ticareti ve özgür düşünce sayesinde bilimde (Thales, Pisagor) ilerlediler."
+        ],
+        "warning": "Tarih öncesi çağlar ile tarih çağlarını ayıran en önemli olay YAZININ İCADIDIR.",
+        "tip": "Lidyalılar → Para • Sümerler → Yazı • Urartular → Taş işçiliği & sulama."
+      }
+    ],
+    "6": [
+      {
+        "title": "Türkiye'nin Coğrafi Konumu ve İklimler",
+        "body": "Türkiye 36°-42° Kuzey paralelleri ve 26°-45° Doğu meridyenleri arasında, Asya ve Avrupa kıtalarını bağlayan bir köprü konumundadır.",
+        "points": [
+          "Akdeniz İklimi: Yazlar sıcak ve kurak, kışlar ılık ve yağışlı. Bitki örtüsü maki.",
+          "Karadeniz İklimi: Her mevsim yağışlı. Bitki örtüsü orman.",
+          "Karasal İklim: Yazlar sıcak-kurak, kışlar soğuk ve kar yağışlı. Bitki örtüsü bozkır."
+        ],
+        "examples": [
+          "İki meridyen arası zaman farkı her yerde 4 dakikadır."
+        ],
+        "warning": "Türkiye'nin güneyinden kuzeyine gidildikçe Güneş ışınlarının geliş açısı daralır.",
+        "tip": "Üç tarafı denizlerle çevrili yarımada olmamız ticaret ve turizmi güçlendirir."
+      },
+      {
+        "title": "Tarihi Ticaret Yolları: İpek ve Baharat Yolu",
+        "body": "Orta Çağ'da kıtalar arası ticaret sadece mal değil; bilim, sanat ve kültür alışverişini de sağladı.",
+        "points": [
+          "İpek Yolu: Çin'den başlayıp Orta Asya ve Anadolu üzerinden Avrupa'ya uzanır.",
+          "Baharat Yolu: Hindistan'dan başlayıp Akdeniz limanlarına ulaşır.",
+          "Kervansaraylar tüccarların güvenle konaklaması için yapılan hanlardır."
+        ],
+        "examples": [
+          "Türkler kervan güvenliğini sağlamak için düzenli kervansaraylar inşa etmiştir."
+        ],
+        "warning": "Coğrafi Keşifler sonrası bu yolların önemi azalmış, okyanus yolları öne çıkmıştır.",
+        "tip": "Kültürel etkileşimde ticaret, göç ve savaş önemli rol oynar."
+      }
+    ],
+    "7": [
+      {
+        "title": "Osmanlı Devleti'nin Kuruluşu ve İstimalet",
+        "body": "1299'da Osman Bey tarafından Söğüt ve Domaniç çevresinde kurulan Osmanlı Devleti kısa sürede büyük bir cihan imparatorluğuna dönüştü.",
+        "points": [
+          "İstimalet Politikası: Fethettiği topraklarda halka hoşgörülü, adaletli davranma politikası.",
+          "İskân Politikası: Rumeli'ye göçebe Türkmenlerin yerleştirilerek bölgenin Türkleştirilmesi.",
+          "1453 İstanbul'un Fethi: Fatih Sultan Mehmet ile Orta Çağ kapandı, Yeni Çağ başladı."
+        ],
+        "examples": [
+          "Coğrafi konumu (Bizans sınırında gaza/cihat imkânı) büyümesini hızlandırdı."
+        ],
+        "warning": "İstimalet ve İskân politikalarını birbirine karıştırma! İstimalet = hoşgörü, İskân = yerleştirme.",
+        "tip": "Orhan Bey döneminde ilk düzenli ordu (Yaya ve Müsellem) kuruldu."
+      }
+    ],
+    "8": [
+      {
+        "title": "Milli Mücadele Hazırlık Dönemi",
+        "body": "Mondros Ateşkesi sonrası başlayan işgallere karşı Mustafa Kemal 19 Mayıs 1919'da Samsun'a çıkarak Kurtuluş Savaşı'nı başlattı.",
+        "points": [
+          "Amasya Genelgesi: Milli Mücadele'nin amaç, gerekçe ve yöntemi belirlendi.",
+          "Erzurum Kongresi: İlk kez milli sınırlardan söz edildi ('Manda ve himaye kabul edilemez').",
+          "Sivas Kongresi: Tüm cemiyetler tek çatı altında birleştirildi.",
+          "23 Nisan 1920: TBMM açıldı, ulusal egemenlik hayata geçti."
+        ],
+        "examples": [
+          "'Milletin bağımsızlığını yine milletin azim ve kararı kurtaracaktır.' → Amasya Genelgesi."
+        ],
+        "warning": "Erzurum Kongresi toplanış bakımından bölgesel, aldığı kararlar bakımından ulusaldır!",
+        "tip": "Tarih sırası: Samsun → Havza → Amasya → Erzurum → Sivas → Ankara (TBMM)."
+      },
+      {
+        "title": "Atatürk İlkeleri (6 Temel İlke)",
+        "body": "Türkiye Cumhuriyeti'nin çağdaşlaşma yolundaki 6 temel rehberidir.",
+        "points": [
+          "Cumhuriyetçilik: Milli egemenlik, oy hakkı, seçim ve çok partili hayat.",
+          "Milliyetçilik: Ulusal birlik, bağımsızlık, Türk dili ve tarihi bilinci.",
+          "Halkçılık: Eşitlik, ayrıcalıkların kalkması, sosyal devlet.",
+          "Devletçilik: Ekonomide devletin özel sektörle birlikte yatırım yapması.",
+          "Laiklik: Din ve vicdan özgürlüğü, akıl ve bilimin rehberliği.",
+          "İnkılapçılık: Çağdaşlaşma, yeniliklere açık olma ve süreklilik."
+        ],
+        "examples": [
+          "Soyadı Kanunu ve kadınlara seçme-seçilme hakkı → Halkçılık ve Cumhuriyetçilik.",
+          "Sümerbank ve fabrikaların açılması → Devletçilik."
+        ],
+        "warning": "Laiklik sadece din-devlet ayrımı değil, aynı zamanda AKIL ve BİLİMİN esas alınmasıdır.",
+        "tip": "LGS'de anahtar kelimelerle (eşitlik, egemenlik, akıl-bilim, yatırım) eşleştirme yap!"
+      }
+    ]
+  },
+  "ingilizce": {
+    "5": [
+      {
+        "title": "Hello! Tanışma, Ülkeler ve Okul Dersleri",
+        "body": "Kendini tanıtma, nereli olduğunu söyleme ve sevdiğin dersleri ifade etme 5. sınıfın temelidir.",
+        "points": [
+          "What is your name? → My name is Defne Elif.",
+          "Where are you from? → I am from Türkiye. I am Turkish.",
+          "What is your favorite class? → I love Music and Science!",
+          "Like / Love / Enjoy ifadelerinden sonra fiile '-ing' gelir (I like playing piano)."
+        ],
+        "examples": [
+          "Math (Matematik), Science (Fen), Social Studies (Sosyal), P.E. (Beden Eğitimi), Art (Resim)."
+        ],
+        "warning": "'Country' (ülke: Türkiye) ile 'Nationality' (millet: Turkish) kelimelerini karıştırma!",
+        "tip": "Ülke ve ders adları İngilizcede her zaman büyük harfle başlar."
+      },
+      {
+        "title": "Daily Routines & Simple Present Tense",
+        "body": "Her gün düzenli yaptığımız işleri anlatmak için Geniş Zaman (Simple Present Tense) kullanırız.",
+        "points": [
+          "I / You / We / They öznelerinde fiil yalın kalır: I wake up at 7 a.m.",
+          "He / She / It öznelerinde fiile '-s / -es' gelir: She reads a book.",
+          "Olumsuzda: don't / doesn't (He doesn't watch TV).",
+          "Saatler: o'clock (tam saat), half past (buçuk), quarter past (çeyrek geçe)."
+        ],
+        "examples": [
+          "It is half past eight. (Saat 8 buçuk).",
+          "My brother goes to school by bus."
+        ],
+        "warning": "'doesn't' gelince fiildeki '-s' takısı DÜŞER: She doesn't likes değil, She doesn't like!",
+        "tip": "Rutin kelimeler: brush teeth, have breakfast, do homework, go to bed."
+      }
+    ],
+    "6": [
+      {
+        "title": "Weather, Emotions & Past Tense",
+        "body": "Hava durumunu, duyguları ve geçmişte yaşanan olayları anlatmayı öğreniriz.",
+        "points": [
+          "What is the weather like? → It is sunny / rainy / windy / snowy / foggy.",
+          "Duygular: happy, excited, scared, anxious, sleepy, moody.",
+          "Past Tense (Geçmiş zaman): Düzenli fiiller '-ed' alır (played, watched).",
+          "Düzensiz fiiller değişir: go → went, eat → ate, see → saw, buy → bought."
+        ],
+        "examples": [
+          "Yesterday, I went to the park and felt very happy."
+        ],
+        "warning": "Soru ve olumsuzda 'did / didn't' kullanınca fiil 1. haline döner: Did you go? (Did you went değil!)",
+        "tip": "Geçmiş zaman ipuçları: yesterday, last week, two days ago."
+      }
+    ],
+    "7": [
+      {
+        "title": "Appearance, Personality & Comparatives",
+        "body": "İnsanların dış görünüşünü, kişiliğini tanımlama ve iki şeyi karşılaştırma kalıplarıdır.",
+        "points": [
+          "What does she look like? → Dış görünüş (tall, slim, curly hair, hazel eyes).",
+          "What is she like? → Kişilik (honest, generous, cheerful, stubborn, selfish).",
+          "Comparatives: Kısa sıfatlara '-er' (taller, faster), uzun sıfatlara 'more' (more beautiful)."
+        ],
+        "examples": [
+          "A cheetah is faster than a rabbit.",
+          "Piano is more relaxing than traffic noise."
+        ],
+        "warning": "Düzensiz sıfatları unutma! good → better, bad → worse, far → farther.",
+        "tip": "'than' kelimesini görünce aklına karşılaştırma (-er / more) gelsin."
+      }
+    ],
+    "8": [
+      {
+        "title": "Friendship, Invitations & In the Kitchen",
+        "body": "LGS İngilizce sorularının yarısına yakını davet kalıpları ve yemek tarifi sıralamalarından gelir.",
+        "points": [
+          "Davet: Would you like to...? / Shall we...? / How about + V-ing...?",
+          "Kabul: Sure, I'd love to! / That sounds awesome! / Why not?",
+          "Reddetme: I'm sorry, I can't. / Maybe another time. (Genelde mazeret eklenir).",
+          "Tarif sırası: First (ilk), Next (sonra), Then (ardından), After that, Finally (en son)."
+        ],
+        "examples": [
+          "First, peel the potatoes. Then, slice them. Finally, fry them."
+        ],
+        "warning": "'How about' ve 'What about' kalıplarından sonra fiile '-ing' gelir!",
+        "tip": "Pişirme kelimeleri: boil (haşla), bake (fırınla), chop (doğra), mash (ez)."
+      }
+    ]
+  },
+  "din": {
+    "5": [
+      {
+        "title": "Allah İnancı, Tevhid ve İhlas Suresi",
+        "body": "Evrendeki her şeyin mükemmel bir düzen içinde yaratılması Allah'ın varlığını ve birliğini gösterir.",
+        "points": [
+          "Tevhid: Allah'ın bir ve tek olduğuna, eşinin ve benzerinin olmadığına inanmaktır.",
+          "Allah'ın güzel isimlerine (Esmaül Hüsna) örnekler: Er-Rahman (merhametli), El-Alîm (her şeyi bilen), El-Bâsır (her şeyi gören).",
+          "İhlas Suresi Allah'ın birliğini en özlü şekilde anlatan suredir."
+        ],
+        "examples": [
+          "Güneş'in doğuşu, mevsimlerin düzenli gelişi ve canlıların uyumu evrendeki düzeni gösterir."
+        ],
+        "warning": "İhlas Suresi'nin anlamında Allah'ın hiçbir şeye muhtaç olmadığı (Samed) vurgulanır.",
+        "tip": "Dua ederken içten, samimi ve güzel dileklerle yöneliriz."
+      },
+      {
+        "title": "Ramazan, Oruç ve Yardımlaşma",
+        "body": "Ramazan ayı Kur'an'ın indirilmeye başlandığı, sabrın, şükrün ve paylaşmanın yoğun yaşandığı mübarek aydır.",
+        "points": [
+          "Sahur: İmsak vaktinden önce yenen yemektir.",
+          "İftar: Akşam ezanıyla orucun açıldığı vakittir.",
+          "Teravih: Ramazan akşamları yatsıdan sonra kılınan sünnet namazdır.",
+          "Fitre (Fıtır Sadakası): Ramazan'da ihtiyaç sahiplerine verilen yardımdır."
+        ],
+        "examples": [
+          "Oruç sadece aç kalmak değil, güzel söz söylemek ve başkalarını üzmemektir."
+        ],
+        "warning": "Kadir Gecesi Ramazan ayının içindedir ve bin aydan daha hayırlı kabul edilir.",
+        "tip": "İmsak → Oruç başlar • Akşam ezanı → İftar!"
+      }
+    ],
+    "6": [
+      {
+        "title": "Peygamberlere İman ve Sıfatları",
+        "body": "Peygamberler Allah'tan aldıkları mesajları insanlara ulaştıran seçilmiş elçilerdir.",
+        "points": [
+          "Sıdk: Doğru sözlü olmak.",
+          "Emanet: Güvenilir olmak (Hz. Muhammed'e 'El-Emin' denmiştir).",
+          "Fetanet: Akıllı ve zeki olmak.",
+          "İsmet: Günahsız olmak • Tebliğ: Vahyi eksiksiz iletmek."
+        ],
+        "examples": [
+          "Hz. Muhammed peygamberliğinden önce de Mekkeliler tarafından 'El-Emin' olarak bilinirdi."
+        ],
+        "warning": "Tebliğ sadece mesajı iletmektir; peygamberler kimseyi inanmaya zorlamaz.",
+        "tip": "5 temel sıfatı kodla: S-E-F-İ-T!"
+      },
+      {
+        "title": "Namaz İbadeti ve Temizlik",
+        "body": "Namaz kulun Allah ile bağını güçlendiren, günde 5 vakit kılınan temel ibadettir.",
+        "points": [
+          "5 vakit: Sabah (4), Öğle (10), İkindi (8), Akşam (5), Yatsı (13 rekat).",
+          "Abdest: Namaz öncesi alınan temizliktir (yüzü, kolları, başı meshetme ve ayakları yıkama).",
+          "Namaz insanı kötü davranışlardan uzaklaştırır, düzenli olmayı öğretir."
+        ],
+        "examples": [
+          "Güneş doğmadan önce sabah namazı kılınır."
+        ],
+        "warning": "Abdestsiz namaz kılınmaz; temizlik (hadesten ve necasetten taharet) namazın ön şartıdır.",
+        "tip": "Namazda okunan dualar: Sübhaneke, Fatiha, Tahiyyat."
+      }
+    ],
+    "7": [
+      {
+        "title": "Melekler, Ahiret ve Dört Büyük Melek",
+        "body": "Melekler nurdan yaratılmış, gözle görülmeyen ve Allah'ın emirlerini yerine getiren varlıklardır.",
+        "points": [
+          "Cebrail: Vahiy meleği (peygamberlere ilahi mesaj taşır).",
+          "Mikail: Doğa olaylarının düzeniyle görevlidir.",
+          "İsrafil: Kıyamet vakti Sûr'a üfleyecek melektir.",
+          "Azrail: Eceli gelenlerin ruhunu almakla görevlidir."
+        ],
+        "examples": [
+          "Kiramen Kâtibin melekleri insanın sağında ve solunda iyi-kötü davranışları yazar."
+        ],
+        "warning": "Melekler yemez, içmez, yorulmaz ve sadece Allah'ın emrettiği iyilikleri yapar.",
+        "tip": "4 büyük melek kodlaması: Ce-Mi-İs-Az!"
+      }
+    ],
+    "8": [
+      {
+        "title": "Kader, Kaza, Emek ve Tevekkül",
+        "body": "LGS'de en çok yorum sorusu gelen ünitedir. Özgür irade ve sorumluluk kavramları çok önemlidir.",
+        "points": [
+          "Kader: Allah'ın evrendeki her şeyi bir ölçü ve düzen içinde planlamasıdır.",
+          "Kaza: Planlanan olayın zamanı ve yeri gelince gerçekleşmesidir.",
+          "Tevekkül: İnsanın üzerine düşen tüm çalışmayı yaptıktan sonra sonucu Allah'a bırakmasıdır.",
+          "Külli irade Allah'ın sınırsız iradesi; cüzi irade insanın sınırlı seçim gücüdür."
+        ],
+        "examples": [
+          "Sınava hiç çalışmadan 'kaderimde varsa geçerim' demek tevekkül DEĞİLDİR!",
+          "Önce çalışıp sonra dua etmek gerçek tevekküldür."
+        ],
+        "warning": "Fiziksel, biyolojik ve toplumsal yasalar (Sünnetullah) evrendeki düzenin kurallarıdır.",
+        "tip": "Planlama = Kader • Gerçekleşme = Kaza!"
+      },
+      {
+        "title": "Zekât ve Sadaka İbadeti",
+        "body": "İslam paylaşma ve dayanışma dinidir. Zekât ve sadaka toplumsal kardeşliği güçlendirir.",
+        "points": [
+          "Zekât: Zengin sayılan Müslümanların yılda bir kez malının belirli oranını vermesidir (Farz).",
+          "Oranlar: Altın/gümüş/nakit para/ticaret malında 1/40 (%2,5); toprak ürünlerinde 1/10 veya 1/20.",
+          "Sadaka: Gönüllü yapılan her türlü maddi-manevi iyiliktir (güler yüz bile sadakadır).",
+          "Sadaka-i Cariye: Etkisi ölüm sonrası da devam eden iyiliklerdir (okul, çeşme, ağaç dikmek)."
+        ],
+        "examples": [
+          "80.000 TL nakit birikimi olan kişi 80.000 ÷ 40 = 2.000 TL zekât verir."
+        ],
+        "warning": "Anne, baba, eş, çocuk ve torunlara zekât VERİLMEZ (bakmakla yükümlü olduğumuz kişiler).",
+        "tip": "Zekât verirken insanları incitmemek ve gizli vermek esastır."
+      }
+    ]
+  },
+  "bilisim": {
+    "5": [
+      {
+        "title": "Algoritma, Akış Şeması ve Problem Çözme",
+        "body": "Algoritma bir işi veya problemi çözmek için izlenen net, sıralı ve sonlu adımlardır. Günlük hayatta her yemek tarifi bir algoritmadır.",
+        "points": [
+          "İyi bir algoritma: Açık ve net olmalı, sırası doğru olmalı ve mutlaka bitmelidir.",
+          "Akış şeması sembolleri: Oval (Başla/Bitir), Dikdörtgen (İşlem), Baklava (Karar/Soru), Paralelkenar (Giriş/Çıkış)."
+        ],
+        "examples": [
+          "Diş fırçalama algoritması: 1. Başla → 2. Fırçayı ıslat → 3. Macun sür → 4. 2 dk fırçala → 5. Çalkala → 6. Bitir."
+        ],
+        "warning": "Algoritmada tek bir adımın yeri değişirse (örneğin macun sürmeden fırçalamak) sonuç bozulur!",
+        "tip": "Bilgisayarlar tahmin etmez; sadece verdiğin algoritmayı harfiyen uygular."
+      },
+      {
+        "title": "Dijital Güvenlik ve Güçlü Şifreler",
+        "body": "İnternette kişisel bilgilerimizi korumak için güçlü şifreler oluşturmalı ve tanımadığımız bağlantılara tıklamamalıyız.",
+        "points": [
+          "Güçlü şifre en az 8-12 karakter uzunluğunda olmalıdır.",
+          "Büyük harf, küçük harf, rakam ve sembol (!, *, #, ?) içermelidir.",
+          "Doğum tarihi, isim veya '123456' kesinlikle kullanılmamalıdır."
+        ],
+        "examples": [
+          "Zayıf: defne2015  •  Güçlü: K@lebek*2026!"
+        ],
+        "warning": "Şifreni en yakın arkadaşınla bile paylaşma ve mesajla gelen sahte linklere tıklama (Oltalama/Phishing).",
+        "tip": "Her önemli hesap için farklı şifre kullan."
+      }
+    ],
+    "6": [
+      {
+        "title": "Döngüler (Loops) ve Koşul İfadeleri (If-Else)",
+        "body": "Kod yazarken aynı satırları tekrar tekrar yazmak yerine döngü, farklı durumlarda karar vermek için koşul blokları kullanırız.",
+        "points": [
+          "Döngü (For/Repeat): '4 kez tekrarla' gibi tekrarlı işleri kısaltır.",
+          "Koşul (If-Else): 'Eğer skor > 100 ise Seviye Atla, değilse Devam Et'."
+        ],
+        "examples": [
+          "Kare çizme kodu: 4 kez tekrarla { 100 adım ileri git; 90° sağa dön; }."
+        ],
+        "warning": "Bitiş koşulu olmayan döngüler 'sonsuz döngü'ye girer ve programı kilitler.",
+        "tip": "İyi kod kısa, anlaşılır ve hatasız (bug'sız) koddur!"
+      }
+    ],
+    "7": [
+      {
+        "title": "Siber Zorbalık, Etik ve Telif Hakları",
+        "body": "İnternette de gerçek hayattaki gibi saygılı ve dürüst davranmak dijital vatandaşlığın temelidir.",
+        "points": [
+          "Siber zorbalık: Çevrimiçi ortamda başkalarını üzmek, alay etmek veya izinsiz fotoğraf paylaşmaktır.",
+          "Telif hakkı: Bir eserin sahibine ait yasal koruma hakkıdır; kaynak göstermeden kullanılmaz."
+        ],
+        "examples": [
+          "Ödevde internetten kullandığın görsel ve bilgileri kaynakçada belirtmelisin."
+        ],
+        "warning": "Siber zorbalığa uğrarsan ekran görüntüsü alıp mutlaka ailene veya öğretmenine haber ver.",
+        "tip": "Gerçek hayatta söylemeyeceğin bir şeyi klavyeyle de yazma!"
+      }
+    ],
+    "8": [
+      {
+        "title": "Yapay Zeka Okuryazarlığı ve Dijital Ayak İzi",
+        "body": "Yapay zeka büyük verilerden örüntü öğrenen güçlü bir araçtır; ancak bilinçli kullanılmalıdır.",
+        "points": [
+          "Yapay zeka bazen hatalı veya uydurma bilgi (halüsinasyon) üretebilir; her bilgiyi güvenilir kaynaktan doğrula.",
+          "İyi bir prompt (komut) net, detaylı ve adım adım yazılır.",
+          "Dijital ayak izi: İnternetteki tüm paylaşımların, yorumların ve aramaların bıraktığı kalıcı kayıttır."
+        ],
+        "examples": [
+          "Zayıf komut: 'Fen anlat.'  •  Güçlü komut: '8. sınıf DNA konusunu örneklerle 5 maddede özetle.'"
+        ],
+        "warning": "TC kimlik no, ev adresi, okul veya şifre gibi kişisel verileri asla yapay zekaya veya herkese açık sitelere yazma.",
+        "tip": "Dijital ayak izi silinmesi zor olduğu için paylaşmadan önce iki kez düşün!"
+      }
+    ]
+  }
+};
+
     // UI HELPERS
     // ==============================
     function showToast(msg, color = 'pink') {
@@ -1490,26 +2409,48 @@
 
     function renderLessons(s) {
       const container = document.getElementById('lessons-container');
-      const items = s.lessons[state.grade] || [];
-      container.innerHTML = items.map((l, idx) => `
-        <div class="bg-white rounded-3xl p-6 border border-pink-100 shadow-sm space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5">
-              <span class="w-8 h-8 rounded-xl bg-pink-100 text-pink-700 font-black text-sm flex items-center justify-center">${idx + 1}</span>
-              <h3 class="font-black text-slate-800 text-lg">${l.title}</h3>
+      container.className = 'space-y-4';
+      const byGrade = (DETAILED_LESSONS[s.id] && DETAILED_LESSONS[s.id][String(state.grade)]) || s.lessons[state.grade] || [];
+      container.innerHTML = byGrade.map((l, idx) => {
+        const pointsHtml = (l.points || []).map(p => `<li class="flex items-start gap-2"><span class="text-pink-500 font-black mt-0.5">•</span><span>${p}</span></li>`).join('');
+        const exHtml = (l.examples || []).map(e => `<div class="bg-sky-50 border border-sky-200/80 rounded-xl p-2.5 text-xs sm:text-sm text-sky-900 font-medium"><strong>✏️ Örnek:</strong> ${e}</div>`).join('');
+        const warnHtml = l.warning ? `<div class="bg-rose-50 border border-rose-200/80 rounded-2xl p-3 text-xs sm:text-sm font-semibold text-rose-900 flex items-start gap-2"><span>⚠️</span><span><strong>Dikkat:</strong> ${l.warning}</span></div>` : '';
+        return `
+        <details class="group bg-white rounded-3xl border border-pink-100 shadow-sm overflow-hidden" ${idx === 0 ? 'open' : ''}>
+          <summary class="list-none cursor-pointer p-5 sm:p-6 flex items-center justify-between gap-3 hover:bg-pink-50/40 transition-colors">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-9 h-9 rounded-2xl bg-gradient-to-br from-pink-100 to-violet-100 text-pink-700 font-black text-sm flex items-center justify-center shrink-0">${idx + 1}</span>
+              <div class="min-w-0">
+                <h3 class="font-black text-slate-800 text-base sm:text-lg leading-snug">${l.title}</h3>
+                <span class="text-[11px] font-bold text-slate-400">Detaylı konu anlatımı, örnekler ve ipucu</span>
+              </div>
             </div>
-            <button data-speak-idx="${idx}" class="lesson-speak-btn text-xs font-extrabold bg-violet-50 hover:bg-violet-100 text-violet-700 px-2.5 py-1 rounded-full border border-violet-200 btn-bounce">🔊 Dinle</button>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" data-speak-idx="${idx}" class="lesson-speak-btn text-xs font-extrabold bg-violet-50 hover:bg-violet-100 text-violet-700 px-3 py-1.5 rounded-full border border-violet-200 btn-bounce">🔊 Dinle</button>
+              <span class="text-slate-400 group-open:rotate-180 transition-transform text-sm font-black">▼</span>
+            </div>
+          </summary>
+          <div class="px-5 sm:px-6 pb-6 pt-1 space-y-4 border-t border-pink-50">
+            <p class="text-sm sm:text-[15px] text-slate-700 leading-relaxed pt-2">${l.body}</p>
+            ${pointsHtml ? `<div class="bg-slate-50 rounded-2xl p-4 space-y-2"><div class="text-xs font-extrabold uppercase tracking-wide text-slate-500">📌 Önemli Noktalar</div><ul class="space-y-1.5 text-sm text-slate-700">${pointsHtml}</ul></div>` : ''}
+            ${exHtml ? `<div class="space-y-2">${exHtml}</div>` : ''}
+            ${warnHtml}
+            <div class="bg-amber-50 border border-amber-200/80 rounded-2xl p-3 text-xs sm:text-sm font-bold text-amber-900 flex items-start gap-2">
+              <span>🎯</span><span><strong>Aklında Tut:</strong> ${l.tip}</span>
+            </div>
           </div>
-          <p class="text-sm text-slate-600 leading-relaxed">${l.body}</p>
-          <div class="bg-amber-50 border border-amber-200/80 rounded-2xl p-3 text-xs sm:text-sm font-bold text-amber-900 flex items-start gap-2">
-            <span>💡</span><span>${l.tip}</span>
-          </div>
-        </div>
-      `).join('');
+        </details>
+      `}).join('');
       container.querySelectorAll('.lesson-speak-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const item = items[Number(btn.dataset.speakIdx)];
-          if (item) speakText(`${item.title}. ${item.body} İpucu: ${item.tip}`, true);
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const item = byGrade[Number(btn.dataset.speakIdx)];
+          if (item) {
+            const pts = (item.points || []).join(' ');
+            const exs = (item.examples || []).join(' ');
+            speakText(`${item.title}. ${item.body} ${pts} ${exs} Dikkat: ${item.warning || ''} İpucu: ${item.tip}`, true);
+          }
         });
       });
     }
